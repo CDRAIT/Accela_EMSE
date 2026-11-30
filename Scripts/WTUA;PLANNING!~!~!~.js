@@ -41,7 +41,7 @@ if(matches(appTypeArray[1],"Administrative","MBLA","Pre Development","Project","
 {
 	if(wfTask == "Submittal Review" && wfStatus == "Planner Assigned")
 	{
-		createNotificationTPS2("NOTICE_PROJECT_ASSIGNMENT_TO_STAFF","N","","N","","N","N","N","Y","Y","N","tdunn@truepointsolutions.com");
+		createNotificationTPS2("NOTICE_PROJECT_ASSIGNMENT_TO_STAFF","N","","N","","N","N","N","Y","Y","N","eaftahi@placer.ca.gov");
 		createStaffAssignedNotification("NOTICE_PROJECT_ASSIGNMENT_TO_APPLICANT","Applicant","5307453000");
 	}
 }
