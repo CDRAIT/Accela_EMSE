@@ -150,7 +150,8 @@ if(wfStatus == "Pre-Application Complete")
 			}
 
 			appTypeArray[1] = recType; 
-			capId = cCapId; 
+			capId = cCapId;
+			loadParcelAttributes(capId);
 			runEvent("ApplicationSubmitAfter");
 			// if(!matches(recType,"Non-Residential Verification-Site Assessment","Residential Verification-Site Assessment"))
 			// {

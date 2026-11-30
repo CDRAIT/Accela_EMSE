@@ -134,14 +134,22 @@ var feeQty = 1; // Default fee quantity
 var feePeriod = "FINAL";
 var varAutoInvoiceFees = "N";
 
-// Load parcel attributes into AInfo object
-var myAInfo = new Array();
-loadParcelAttributes(myAInfo);
-
 var addFireFees = false;
-var varFireDistrict = myAInfo["ParcelAttribute.Fire"];
-logDebug("*******Checking Fire District: " + varFireDistrict);
-if(!isEmpty(AInfo["ParcelAttribute.Fire"]) && AInfo["ParcelAttribute.Fire"] != undefined && AInfo["ParcelAttribute.Fire"].indexOf("Placer County") != -1) {
+
+//var varFireDistrict = "";
+// Load parcel attribute when ASA trigerred by WTUA
+// if(AInfo["ParcelAttribute.FIREFEE"] === undefined) {
+// 	eval(getScriptText("INCLUDES_RECORD", null, false));
+// 	var rec	= new Record(capId.getCustomID());
+// 	varFireDistrict =  rec.getRelatedParcelAttribute("FIREFEE").values().toArray()[0];
+// 	if(varFireDistrict && varFireDistrict.indexOf("Placer County") != -1) {
+// 		addFireFees = true;
+// 	}
+// }
+
+	
+
+if(AInfo["ParcelAttribute.FIREFEE"] && !isEmpty(AInfo["ParcelAttribute.FIREFEE"]) && AInfo["ParcelAttribute.FIREFEE"].indexOf("Placer County") != -1) {
 	addFireFees = true;
 }
 var varShortNotes = "";
