@@ -90,7 +90,7 @@ if(wfStatus == "Pre-Application Complete")
 
 		if(cCapId != null)
 		{
-			logDebug("Copying details from Pre-App to real record:" + "	Parent Record ID = " + pCapId.getCustomID() + ">>>> Child Record ID = " + varProjNum);
+			logDebug("Copying Details from " + pCapId.getCustomID() + " to " + varProjNum + " ...");
 			/* Copy ASIs */
 			copyAppSpecific(cCapId); 
 
