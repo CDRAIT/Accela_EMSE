@@ -134,6 +134,9 @@ var feeQty = 1; // Default fee quantity
 var feePeriod = "FINAL";
 var varAutoInvoiceFees = "N";
 
+// Load parcel attributes into AInfo object
+loadParcelAttributes(AInfo);
+
 var addFireFees = false;
 var varFireDistrict = AInfo["ParcelAttribute.Fire"];
 logDebug("*******Checking Fire District: " + varFireDistrict);
