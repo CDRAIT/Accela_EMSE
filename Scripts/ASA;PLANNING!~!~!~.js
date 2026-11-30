@@ -135,12 +135,13 @@ var feePeriod = "FINAL";
 var varAutoInvoiceFees = "N";
 
 // Load parcel attributes into AInfo object
-loadParcelAttributes(AInfo);
+var myAInfo = new Array();
+loadParcelAttributes(myAInfo);
 
 var addFireFees = false;
-var varFireDistrict = AInfo["ParcelAttribute.Fire"];
+var varFireDistrict = myAInfo["ParcelAttribute.Fire"];
 logDebug("*******Checking Fire District: " + varFireDistrict);
-if(!isEmpty(AInfo["ParcelAttribute.Fire"]) && AInfo["ParcelAttribute.Fire"].indexOf("Placer County") != -1) {
+if(!isEmpty(AInfo["ParcelAttribute.Fire"]) && AInfo["ParcelAttribute.Fire"] != undefined && AInfo["ParcelAttribute.Fire"].indexOf("Placer County") != -1) {
 	addFireFees = true;
 }
 var varShortNotes = "";
