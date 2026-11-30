@@ -135,23 +135,22 @@ var feePeriod = "FINAL";
 var varAutoInvoiceFees = "N";
 
 var addFireFees = false;
+var varFireDistrict = "";
 
-//var varFireDistrict = "";
-// Load parcel attribute when ASA trigerred by WTUA
-// if(AInfo["ParcelAttribute.FIREFEE"] === undefined) {
-// 	eval(getScriptText("INCLUDES_RECORD", null, false));
-// 	var rec	= new Record(capId.getCustomID());
-// 	varFireDistrict =  rec.getRelatedParcelAttribute("FIREFEE").values().toArray()[0];
-// 	if(varFireDistrict && varFireDistrict.indexOf("Placer County") != -1) {
-// 		addFireFees = true;
-// 	}
-// }
+//Load parcel attribute when ASA trigerred by WTUA
+eval(getScriptText("INCLUDES_RECORD", null, false));
+var rec = new Record(capId.getCustomID());
+varFireDistrict = rec.getRelatedParcelAttribute("FIREFEE").values().toArray()[0];
+if (varFireDistrict && varFireDistrict.indexOf("Placer County") != -1) {
+	addFireFees = true;
+}
+
 
 	
 
-if(AInfo["ParcelAttribute.FIREFEE"] && !isEmpty(AInfo["ParcelAttribute.FIREFEE"]) && AInfo["ParcelAttribute.FIREFEE"].indexOf("Placer County") != -1) {
-	addFireFees = true;
-}
+// if (AInfo["ParcelAttribute.FIREFEE"] && !isEmpty(AInfo["ParcelAttribute.FIREFEE"]) && AInfo["ParcelAttribute.FIREFEE"].indexOf("Placer County") != -1) {
+// 	addFireFees = true;
+// }
 var varShortNotes = "";
 
 if (!publicUser && appTypeArray[1] != "Pre-Application") {
