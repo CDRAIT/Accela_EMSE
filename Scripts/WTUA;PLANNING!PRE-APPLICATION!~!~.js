@@ -110,7 +110,7 @@ if(wfStatus == "Pre-Application Complete")
 			copyASITables(pCapId,cCapId);
 
 			logDebug("Validating Pre-Development Record#..." );
-			if( recType && AInfo["Is this a Major Project"] == "Y")
+			if( recType && AInfo["Is this a Major Project"] == "Yes")
 			{
 				 var enteredPreDevRecord = AInfo["Enter your Pre-Development Number if this is a Major Project"];
 				 logDebug("Validating Entered Pre-Development Record: " + enteredPreDevRecord);

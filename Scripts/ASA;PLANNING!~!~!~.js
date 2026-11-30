@@ -36,12 +36,12 @@ createRefContactsFromCapContactsAndLink(capId,null,null,false,true,comparePeople
 
 
 //#region =================================================
-//        NOTIFICATIONS ----
+//        RECORDS NOTIFICATIONS ----
 //#region =================================================
 
 //IT Request # 2057- ECS Notifications for PLN
-logDebug("Sending ECS Notifications ...");
 if (appTypeArray[1] == "Pre-Application" && !publicUser) {
+	logDebug("Sending ECS Notifications ...");
 	var emailTemplate = "";
 	var emailParams = aa.util.newHashtable();
 	addParameter(emailParams, "$$altID$$", capIDString);
@@ -77,7 +77,8 @@ if (appTypeArray[1] == "Pre-Application" && !publicUser) {
 //#region =================================================
 //        CONDITIONS AND FLAGS ----
 //#region =================================================
-logDebug("Adding 'MARIPOSA SEWER REIMBURSEMENT FLAG' ...");
+
+// Check for Adding 'MARIPOSA SEWER REIMBURSEMENT FLAG'
 if (AInfo["ParcelAttribute.SPECIAL_LAND_FEES_FLAGS"] != null) {
 	var slFlags = AInfo["ParcelAttribute.SPECIAL_LAND_FEES_FLAGS"];
 	var slFlagCodes = slFlags.split(";");
@@ -86,6 +87,7 @@ if (AInfo["ParcelAttribute.SPECIAL_LAND_FEES_FLAGS"] != null) {
 		luCode = slFlagCodes[thisFlag];
 		newCode = luCode.trim();
 		logDebug("This flag is " + newCode);
+		logDebug("Checking 'MARIPOSA SEWER REIMBURSEMENT FLAG' ...");
 		if (newCode == "MARIPOSA SEWER REIMBURSEMENT FLAG") {
 			addStdCondition("Env. Engineering - Notification", "Reimbursement Agreements for Sewer");
 			logDebug("Added 'Reimbursement Agreements for Sewer' flag");
@@ -97,11 +99,12 @@ if (AInfo["ParcelAttribute.SPECIAL_LAND_FEES_FLAGS"] != null) {
 
 
 //#region =================================================
-//        ASI FIELDS MODIFICATIONS ----
+//        CAP ASSIGNMENTS & SHORT NOTES ----
 //#region =================================================
 var varShortNotes = "";
-logDebug("Updating short notes to entitlements ';' separated list...");
+
 if (typeof (PROJECT) == "object") {
+	logDebug("Updating short notes to entitlements ';' separated list...");
 	for (thisRow in PROJECT) {
 		var tableRowArr = PROJECT[thisRow];
 		var varEntitlement = tableRowArr["Entitlement"];
@@ -126,12 +129,14 @@ if (appTypeArray[1] == "MBLA") { updateShortNotes("Minor Boundary Line Adjustmen
 //#region =================================================
 //        FEE CALCULATIONS ----
 //#region =================================================
-var feeSchedule = "PLN"; //REVIEW: After determining the appropriate fee schedule
+var feeSchedule = "P_PLN"; //REVIEW: After determining the appropriate fee schedule
 var feeQty = 1; // Default fee quantity
 var feePeriod = "FINAL";
 var varAutoInvoiceFees = "N";
 
 var addFireFees = false;
+var varFireDistrict = AInfo["ParcelAttribute.Fire"];
+logDebug("*******Checking Fire District: " + varFireDistrict);
 if(!isEmpty(AInfo["ParcelAttribute.Fire"]) && AInfo["ParcelAttribute.Fire"].indexOf("Placer County") != -1) {
 	addFireFees = true;
 }
@@ -151,12 +156,13 @@ if (!publicUser && appTypeArray[1] != "Pre-Application") {
 				var thisFee = varFeeArr[index].trim();
 				logDebug("Adding fee: " + thisFee);
 				if (thisFee.substring(0, 2) == "90" && addFireFees) {
+					//updateFee(fcode, fsched, fperiod, fqty, finvoice, pDuplicate, pFeeSeq)
 					updateFee(thisFee, "FIRE PLANNER FEES", feePeriod, feeQty, varAutoInvoiceFees);
 				} else {
 					updateFee(thisFee, feeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
 				}
 			}
-			logDebug("Updating Primary Entitlement Fees Regaring Primary Entitlement Selection...");
+			logDebug("Checking 'Primary Entitlement' & updating fees accordingly ...");
 			if (!isEmpty(varPrimary) && varPrimary == "CHECKED") {
 				if (varEntitlement == "Administrative Review Permit") {
 					logDebug("Removing 'PL-ARPADD' fee");
@@ -225,7 +231,7 @@ if (!publicUser && appTypeArray[1] != "Pre-Application") {
 		}
 	}
 	//Adding logic to keep the highest fire fee and remove others
-	logDebug("Keeping highest Fire fee and removing others ...");
+	logDebug("Checking Fire Fees ...");
 	keepHighestFeeRemoveOthers(capId, "FIRE PLANNER FEES");
 	
 	
@@ -429,6 +435,7 @@ function keepHighestFeeRemoveOthers(capId,feeSchedule) {
     });
 
     //highest fee amount is the last element in the sorted array, so we remove all except the last one
+	logDebug("Removing all Fire Fees but the highest fee for schedule: " + feeSchedule);
     for (var i = 0; i < matched.length - 1; i++) {
         removeFee(matched[i].getFeeCod(), "FINAL");
     }

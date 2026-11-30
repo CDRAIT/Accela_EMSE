@@ -19,7 +19,7 @@
 if(currentUserID == "TDUNN" || currentUserID == "EAFTAHI") {
 	showDebug = 1;
 }
-logDebug("Running WTUA:Planning");
+logDebug("Running WTUA:Planning ...");
 
 // Actions on Permit Initiation
 if(matches(appTypeArray[1],"Administrative","MBLA","Pre Development","Project","SB 9"))
