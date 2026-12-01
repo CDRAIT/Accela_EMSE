@@ -110,34 +110,11 @@ if(wfStatus == "Pre-Application Complete")
 			copyASITables(pCapId,cCapId);
 
 			logDebug("Validating Pre-Development Record#..." );
-			if( recType && AInfo["Is this a Major Project"] == "Yes")
-			{
-				 var enteredPreDevRecord = AInfo["Enter your Pre-Development Number if this is a Major Project"];
-				 logDebug("Validating Entered Pre-Development Record: " + enteredPreDevRecord);
-				 var preDevCapIdResult = aa.cap.getCapID(enteredPreDevRecord);
-				 if(preDevCapIdResult.getSuccess()){
-					preDevCapId = preDevCapIdResult.getOutput();
-					preDevCapStatus = preDevCapId.getCapStatus();
-					if(preDevCapStatus != "Complete"){
-						showMessage = true;
-						logMessage("The entered Pre-Development record is not valid.", "WARNING");
-						logMessage("Pre-Development Record ID = " + enteredPreDevRecord, "WARNING");
-						logMessage("Pre-Development Record Status = " + preDevCapStatus, "WARNING");
-					}else if(preDevCapStatus == "Complete"){
-						editAppSpecific("Major Project Pre-Dev", enteredPreDevRecord, cCapId);
-						var result = aa.cap.createAppHierarchy(cCapId, preDevCapId); 
-						if(result.getSuccess()){
-							logDebug("Successfully linked Pre-Development record to child record.");
-						}else{
-							logDebug("Failed to link Pre-Development record to child record.");
-						}
-					}
-				 }
-				 else{
-					showMessage = true;
-					logMessage("The entered Pre-Development record could not be found.", "WARNING");
-					logMessage("Entered Pre-Development Record ID = " + enteredPreDevRecord, "WARNING");
-				 }
+			if(AInfo["Is this a Major Project"] == "Yes")
+			{				
+				var predevAltId = getAppSpecific("Enter your Pre-Development Number if this is a Major Project",pCapId);
+				validateConnectPreDevProject4Planning(predevAltId, cCapId);
+				
 			}
 			
 			/* Assign Project to Staff */
@@ -151,63 +128,8 @@ if(wfStatus == "Pre-Application Complete")
 
 			appTypeArray[1] = recType; 
 			capId = cCapId;
-			//loadParcelAttributes(capId);
 			runEvent("ApplicationSubmitAfter");
-			// if(!matches(recType,"Non-Residential Verification-Site Assessment","Residential Verification-Site Assessment"))
-			// {
-			// 	loadCustomScript("PlanningActionsForPreApp");
-			// }
-			/*
-			if(matches(recType,"Non-Residential Verification-Site Assessment","Residential Verification-Site Assessment"))
-			{
-				// need to convert: branch("ES_CONTACTUPDATEAFTER");
-				if (AInfo["Permit Type"] !=null) 
-				{
-					updateShortNotes(AInfo['Permit Type']);
 
-					// For non-res
-					if (getAppSpecific("Permit Type") == "Signs") 
-					{
-						addFee("PTSASIGN","TRPA-PLANNING","FINAL",1,"N");
-						addTask("TRPA Planning Review", "Planning Review", "P");
-					}
-
-					if (getAppSpecific("Permit Type") == "Use Verification") {
-						addFee("PTSAUSE","TRPA-PLANNING","FINAL",1,"N");
-					}
-
-					// For Res 
-					if (getAppSpecific("Permit Type") == "Complete Site Assessment") 
-					{
-						addFee("PTSACSA","TRPA-PLANNING","FINAL",1,"N");
-					}
-
-					if (getAppSpecific("Permit Type") == "Partial Site Assessment") 
-					{
-						addFee("PTSAPSA","TRPA-PLANNING","FINAL",1,"N");
-					}
-					// For Res and Non Res 
-					if (getAppSpecific("Permit Type") == "Land Capability Verification") 
-					{
-						addFee("PTSALCV","TRPA-PLANNING","FINAL",1,"N");
-					}
-					if (getAppSpecific("Permit Type") == "Land Coverage Verification") 
-					{
-						addFee("PTSAGSA","TRPA-PLANNING","FINAL",1,"N");
-						addFee("PTSAGCOV","TRPA-PLANNING","FINAL",1,"N");
-					}
-
-					if (appMatch("TRPA/Planning/Non-Residential/NA") && matches(AInfo['Permit Type'],"Signs")) {
-
-					}
-				}
-
-				if (matches(appTypeArray[2],"Residential","Non-Residential")) 
-				{
-					updateFee("TECH","ACCOUNTING","FINAL",1,"N");
-				}
-			}
-			*/
 		}
 	}
 	
@@ -308,7 +230,7 @@ if(wfStatus == "Pre-Application Complete")
 				}
 			}
 			//FIXME: It never excuted!
-			// This block is supposed to run if newProcess is false, but newProcess is never changed from true.
+			// This block is supposed to run if newProcess is false, but newProcess never changes from true.
 			if (!newProcess) {
 				addParent(varEoTAltId);
 				saveCap = capId;
@@ -328,9 +250,46 @@ if(wfStatus == "Pre-Application Complete")
 }
 
 
+//#region =================================================
+//        INTERNAL FUNCTIONS FOR THIS SCRIPT ----
+//#region =================================================
 
-//===================================================================================================================================
-// Custom functions createChildNoContacts(grp,typ,stype,cat,desc) and copyDocumentsTPS(pFromCapId, pToCapId) required for this script
-// added to prod Includes_Custom 09/27/2024
-//===================================================================================================================================
+//FIXME:Move to INCLUDES_CUSTOM
 
+
+/**
+ * This function gets the pre-development altId from the ACA/AA, validates if it exists and in "Complete" status.
+ * Then it lerates the existing pre-development record to the minor project record.
+ * Minor pre-development record is the record that is being created on the current WTUA event (cCapId in the WTUA event.)
+ * 
+ * @param {String} preDevProjectAltId 
+ * @param {object} minorProjectCapId - The Cap ID object of the minor project record.
+ */
+function validateConnectPreDevProject4Planning(preDevProjectAltId, minorProjectCapId) {
+	var predevCapId = null;
+	var predevRecType = "";
+	var predevStatus = null;
+
+	var capIdResult = aa.cap.getCapID(preDevProjectAltId);
+	if (capIdResult.getSuccess()) {
+		predevCapId = capIdResult.getOutput();
+	}
+	if (predevCapId != null) {
+		var vCap = aa.cap.getCap(predevCapId).getOutput();
+		var appTypeResult = vCap.getCapType();
+		var appTypeString = appTypeResult.toString();
+		predevRecType = appTypeString;
+		predevStatus = vCap.getCapStatus();
+	}
+	if (predevCapId != null && predevRecType == "Planning/Pre Development/NA/NA" && predevStatus == "Complete") {
+		editAppSpecific("Major Project Pre-Dev", preDevProjectAltId, minorProjectCapId);
+		var result = aa.cap.createAppHierarchy(minorProjectCapId, predevCapId);
+		logDebug("Result of creating app hierarchy = " + result.getSuccess());
+	}
+	else {
+		showMessage = true;
+		logDebug("The entered Pre-Development record (" + preDevProjectAltId + ") could not be found or not valid.");
+	}
+}
+
+//#endregion INTERNAL FUNCTIONS FOR THIS SCRIPT

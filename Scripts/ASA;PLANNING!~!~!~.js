@@ -145,12 +145,6 @@ if (varFireDistrict && varFireDistrict.indexOf("Placer County") != -1) {
 	addFireFees = true;
 }
 
-
-	
-
-// if (AInfo["ParcelAttribute.FIREFEE"] && !isEmpty(AInfo["ParcelAttribute.FIREFEE"]) && AInfo["ParcelAttribute.FIREFEE"].indexOf("Placer County") != -1) {
-// 	addFireFees = true;
-// }
 var varShortNotes = "";
 
 if (!publicUser && appTypeArray[1] != "Pre-Application") {
@@ -166,11 +160,14 @@ if (!publicUser && appTypeArray[1] != "Pre-Application") {
 			for (index in varFeeArr) {
 				var thisFee = varFeeArr[index].trim();
 				logDebug("Adding fee: " + thisFee);
-				if (thisFee.substring(0, 2) == "90" && addFireFees) {
+
+				if (thisFee.substring(0, 2) == "PL") {
+					//updateFee(fcode, fsched, fperiod, fqty, finvoice, pDuplicate, pFeeSeq)
+					updateFee(thisFee, feeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
+				}
+				if (addFireFees && thisFee.substring(0, 2) == "90") {
 					//updateFee(fcode, fsched, fperiod, fqty, finvoice, pDuplicate, pFeeSeq)
 					updateFee(thisFee, "FIRE PLANNER FEES", feePeriod, feeQty, varAutoInvoiceFees);
-				} else {
-					updateFee(thisFee, feeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
 				}
 			}
 			logDebug("Checking 'Primary Entitlement' & updating fees accordingly ...");
@@ -401,7 +398,7 @@ function copyGeoToASI()
 	}
 }
 
-function getScheduleFees(scheduleName) {
+function getFeeScheduleItems(scheduleName) {
 	var format = aa.util.newQueryFormat();
 	var feesArr = new Array();
 	var fees = aa.finance.getFeeItemList(null, scheduleName, format);
@@ -424,7 +421,7 @@ function getScheduleFees(scheduleName) {
 function keepHighestFeeRemoveOthers(capId,feeSchedule) {
 
     
-    var scheduleFeesArr = getScheduleFees(feeSchedule);
+    var scheduleFeesArr = getFeeScheduleItems(feeSchedule);
 
     var feeResult = aa.fee.getFeeItems(capId, null, "NEW");
 	if (feeResult.getSuccess()) {
