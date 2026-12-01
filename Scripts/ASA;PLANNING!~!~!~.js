@@ -9,11 +9,14 @@
 |
 | Requires: EMSE 3.0 and Standard Choice: "EMSE_EXECUTE_OPTIONS": "SCRIPT" to be Active.
 |
-| Notes   : TDunn 11/19/2021 created production version 
+| Notes   : TDunn 11/19/2021  created production version 
 |         : Abe   09/05/2024  added IT Rquest# 2057 - ECS Notifications for PLN
 |         : Abe   09/10/2026  added IT Request# 3857 - Project Office evaluation for PREAPPS & non-publicUsers only
 |		  : Abe   11/23/2026  disabled ASA:Planning/Project/~/~ stdChoice, there weren't any active line. 
 |         : Abe   11/25/2026  removed IT Request # 3857, and set "Project Office" as required on Pre-Applications
+|         : Abe   12/01/2026  added fire district check for Placer County
+|         : Abe   12/01/2026  loaded to NP1
+|
 |
 /=============================================================================================*/
 showDebug = false; showMessage = false;
@@ -138,14 +141,13 @@ var addFireFees = false;
 var varFireDistrict = "";
 
 //Load parcel attribute when ASA trigerred by WTUA
-eval(getScriptText("INCLUDES_RECORD", null, false));
-var rec = new Record(capId.getCustomID());
-varFireDistrict = rec.getRelatedParcelAttribute("FIREFEE").values().toArray()[0];
+logDebug("Loading  FIRE DISTRICT Parcel Attribute...");
+varFireDistrict = getAppSpecific("Fire District", capId);
+logDebug("Loaded FIRE DISTRICT: " + varFireDistrict);
 if (varFireDistrict && varFireDistrict.indexOf("Placer County") != -1) {
 	addFireFees = true;
+	logDebug("Fees from 'FIRE PLANNER FEES' will be added if there's any!");
 }
-
-var varShortNotes = "";
 
 if (!publicUser && appTypeArray[1] != "Pre-Application") {
 	//No fee calculations for Pre-Application submissions
