@@ -5,7 +5,7 @@
 | Version 1.0 - Base Version. 09/03/2017 - TruePoint Solutions
 | Version 1.1 - Modified criteria and correct syntax errors.  09/10/2017 TJD
 | Version 1.2 - Re-issue the latest invoice, when the original invoice report is Blank
-|
+| Version 1.3 - Ignores Closed Facilities.
 |
 | Script is run to email permit to facilities.
 |
@@ -51,22 +51,13 @@ var paramsOK = true;
 
 if (paramsOK) {
     logMessage("START", "Start of Sending of Permit Batch Job.");
-
     var licAboutToExpCnt = aboutExpLics();
-
     logMessage("INFO", "Number of records processed: " + licAboutToExpCnt + ".");
     logMessage("END", "End of Sending of Permit Batch Job: Elapsed Time : " + elapsed() + " Seconds.");
 }
 
 if (emailAddress.length)
     aa.sendMail(senderEmailAddr, emailAddress, emailAddress2, batchJobName + " Results for Sending of Permit", emailText);
-/*------------------------------------------------------------------------------------------------------/
-| <===========END=Main=Loop================>
-/------------------------------------------------------------------------------------------------------*/
-
-/*------------------------------------------------------------------------------------------------------/
-| <===========External Functions (used by Action entries)
-/------------------------------------------------------------------------------------------------------*/
 
 function aboutExpLics()
 {
@@ -139,6 +130,16 @@ function aboutExpLics()
             emailCC = "rmoore@placer.ca.gov";
         }
         // Generate invoice report using existing invoice number.
+		var cap = aa.cap.getCap(oldcapId).getOutput();
+		var capStatus = cap.getCapStatus();
+		if (capStatus == "Closed")
+		{
+			logDebug("Skipping closed facility: " + capStatus);
+			continue;
+		}
+
+
+
         var paramMap = aa.util.newHashMap();
         paramMap.put("InvoiceNumber", String(facinvNbr));
         var emailParameters = aa.util.newHashtable();
