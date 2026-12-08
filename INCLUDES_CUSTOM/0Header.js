@@ -110,5 +110,17 @@
 |   01/02/2026 TDunn >> Rebuilt Includes_custom in prod from nonprod1
 |   01/11/2026 TDunn >> added custom function createCollectionOfParcels
 |   04/27/2026 Abe   >> Added parcelConditionExists_PCO() for PCCP parcel conditions 
+|   11/09/2026 Abe   >> Addded INCLUDES_LOGGING for logging functionality
+|   12/08/2026 Abe   >> Added functions geoMessage() & copyGeoToASI() for handling geographic parcel attributes
+|   12/08/2026 Abe   >> Added following functions for fee study in Building module: 
+|                        - getFeeScheduleItems()
+|                        - getFeeCodeScheduleBuilding()
+|                        - addFees2Record4Building()
+|                        - addRowToFeeTable_Building()
+|                        - getSdlAndAsitNameByFeeCode_Building()
+|                        - lookup_Reverse()
+|                        - updateFeesFromAsit_Building()
 |
 /---------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+eval(getScriptText("INCLUDES_LOGGING", null, true));

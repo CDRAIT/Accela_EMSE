@@ -23,187 +23,181 @@
 |         : TDunn 08/29/2025 deployed to Github repository
 |         : TDunn 11/17/2025 fixed issue with email parameters
 |         : TDunn 07/07/2026 added tracking in possession dates
+|         : Abe   12/07/2026 updated Limited WorkDesc regarding Asi fields changes (Fee Study)
+|         : Abe   12/07/2026 added $5M valuation condition/flag
+|         : Abe   12/07/2026 added 0901 & 0902 fee updates for Full Review or Master records
 |
 /======================================================================================================*/
+//NOTE: DIDN"T FIND ANY FEE LOGIC HERE. 
 showDebug = 1
 logDebug("Running CTRCA:Building/");
 
 //For 'Revision' or 'Deferred' Type records, if the altId is changing at submittal, then the CTRCA DigEplan code needs to be in CTRCA for the specific record type.
 //See CTRCA:BUILDING/RESIDENTIAL/REVISION/NA for example
-if(doDigEplan && !appMatch("Building/*/*/SolarApp Revision") && !appMatch("Building/Residential/Master/Revision") && !appMatch("Building/Revision/*/*") && !appMatch("Building/Deferred Submittal/*/*")) loadCustomScript("CTRCA:DIGEPLAN");
-email("mckenzie@truepointsolutions.com","noreplyTEST@placer.ca.gov","PLACERCO TEST CTRCA " + capIDString,debug);
+if (doDigEplan && !appMatch("Building/*/*/SolarApp Revision") && !appMatch("Building/Residential/Master/Revision") && !appMatch("Building/Revision/*/*") && !appMatch("Building/Deferred Submittal/*/*")) loadCustomScript("CTRCA:DIGEPLAN");
+email("mckenzie@truepointsolutions.com", "noreplyTEST@placer.ca.gov", "PLACERCO TEST CTRCA " + capIDString, debug);
 
 // Copy original description field into record comment when app is submitted by customer for data integrity
 var appWorkDesc = workDescGet(capId);
 logDebug("Original work description: " + appWorkDesc);
-appWorkDesc = "Work Description at Original submittal on " + dateAdd(null,0) + " : " + appWorkDesc;
-createCapComment(appWorkDesc,capId);
+appWorkDesc = "Work Description at Original submittal on " + dateAdd(null, 0) + " : " + appWorkDesc;
+createCapComment(appWorkDesc, capId);
 
-try
-{
+try {
 	// update capName if TRPA area parcel.
 	var trpaFlag = "NA";
-	if(!matches(AInfo["ParcelAttribute.TRPA"],null,undefined,false)) { trpaFlag = AInfo["ParcelAttribute.TRPA"];}
+	if (!matches(AInfo["ParcelAttribute.TRPA"], null, undefined, false)) { trpaFlag = AInfo["ParcelAttribute.TRPA"]; }
 	logDebug("TRPA attribute = " + trpaFlag);
 
-	if(trpaFlag.indexOf("Tahoe Regional") > -1)
-	{
-		editAppSpecific("TRPA Permit","Y");
-		if(capName.indexOf("(TRPA)") < 0)
-		{
+	if (trpaFlag.indexOf("Tahoe Regional") > -1) {
+		editAppSpecific("TRPA Permit", "Y");
+		if (capName.indexOf("(TRPA)") < 0) {
 			var newName = capName + " (TRPA)";
-			editAppName(newName,capId);
+			editAppName(newName, capId);
 		}
-	}else{
-		editAppSpecific("TRPA Permit","N");
+	} else {
+		editAppSpecific("TRPA Permit", "N");
 	}
-} catch(e)
-{
-	aa.sendMail("noreply@placer.ca.gov","tdunn@truepointsolutions.com", "", "Test: CTRCA:Building try error ", e.message);	
+} catch (e) {
+	aa.sendMail("noreply@placer.ca.gov", "tdunn@truepointsolutions.com", "", "Test: CTRCA:Building try error ", e.message);
 }
 
 // Auto assign and set due date for Submittal Review
-assignTask("Submittal Review","PERMIT CENTER_UNASSIGNED");
-editTaskDueDate("Submittal Review",dateAdd(null,2,"Y"));
-editTaskSpecific("Submittal Review","Possession Start Date",dateAdd(null,0,"Y"));
-updateTask("Submittal Review","Received","Possession Start Date logged by system","",wfProcess);
+assignTask("Submittal Review", "PERMIT CENTER_UNASSIGNED");
+editTaskDueDate("Submittal Review", dateAdd(null, 2, "Y"));
+editTaskSpecific("Submittal Review", "Possession Start Date", dateAdd(null, 0, "Y"));
+updateTask("Submittal Review", "Received", "Possession Start Date logged by system", "", wfProcess);
 
 
 //IT Request# 1911 - EV Charging Station
 //when publicUser fileDate doesnt represent the actual submission date, then deadlines are incorrect. so used current sysDate string
-if(publicUser)
+if (publicUser)
 	if (matches(appTypeArray[1], "Residential", "Commercial") && appTypeArray[2] == "Limited")
-		if (getAppSpecific("Type of Work") == "Alteration" && getAppSpecific("Scope of Work") == "Electric Vehicle Charging Station (EVCS)")        
-				if (getAppSpecific("EVCS Units Qty") == "1-25 units")
-					editAppSpecific("EVCS Processing Deadline", dateAdd(sysDateMMDDYYYY, 5, " "));
-				else if (getAppSpecific("EVCS Units Qty") == "26+ units")
-					editAppSpecific("EVCS Processing Deadline", dateAdd(sysDateMMDDYYYY, 10, " "));
-				else
-					logDebug('***Error***: "EVCS Units Qty" is undefined!');
+		if (getAppSpecific("Type of Work") == "Alteration" && getAppSpecific("Scope of Work") == "Electric Vehicle Charging Station (EVCS)")
+			if (getAppSpecific("EVCS Units Qty") == "1-25 units")
+				editAppSpecific("EVCS Processing Deadline", dateAdd(sysDateMMDDYYYY, 5, " "));
+			else if (getAppSpecific("EVCS Units Qty") == "26+ units")
+				editAppSpecific("EVCS Processing Deadline", dateAdd(sysDateMMDDYYYY, 10, " "));
+			else
+				logDebug('***Error***: "EVCS Units Qty" is undefined!');
 //End of IT Request# 1911 - EV Charging Station  
 
 // Begin converted EMSE 2.0 CTRCA:Building/*** TDunn 3/6/2025
 var varUpdateWorkDesc = false;
 
-if(publicUser)
-{
-	if (AInfo['Scope of Work ACA'] == "Solar Roof Mount") 
-	{
+if (publicUser) {
+	if (AInfo['Scope of Work ACA'] == "Solar Roof Mount") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "INSTALL LOCATION: " + AInfo['SOLAR - Install Location'] + "\n\n" + 
-		"CURRENT MAIN AMPERAGE: " + AInfo['SOLAR - Current Panel Amperage'] + "\n\n" + "PANEL CHANGEOUT: " + AInfo['SOLAR - Panel Changeout'] + "\n\n" 
-		+ "PROPOSED AMPERAGE: " + AInfo['SOLAR - Proposed Panel Amperage'] + "\n\n" + "INVERTER TYPE/SIZE: "  + AInfo['SOLAR - Inverter Type Size'] + "\n\n" 
-		+ "NUMBER OF PANELS/TYPE: "  + AInfo['SOLAR - Panel Number and Type'] + "\n\n" + "MOUNTING SYSTEM: "  + AInfo['SOLAR - Mounting System'] + "\n\n" 
-		+ "SYSTEM OUTPUT (kW): "  + AInfo['SOLAR - System Output']  + "\n\n" + "TRENCHING / GRADING: "  + AInfo['SOLAR - Trenching or Grading'] + " " 
-		+ AInfo['SOLAR - Trenching or Grading Desc'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "INSTALL LOCATION: " + AInfo['SOLAR - Install Location'] + "\n\n" +
+			"CURRENT MAIN AMPERAGE: " + AInfo['SOLAR - Current Panel Amperage'] + "\n\n" + "PANEL CHANGEOUT: " + AInfo['SOLAR - Panel Changeout'] + "\n\n"
+			+ "PROPOSED AMPERAGE: " + AInfo['SOLAR - Proposed Panel Amperage'] + "\n\n" + "INVERTER TYPE/SIZE: " + AInfo['SOLAR - Inverter Type Size'] + "\n\n"
+			+ "NUMBER OF PANELS/TYPE: " + AInfo['SOLAR - Panel Number and Type'] + "\n\n" + "MOUNTING SYSTEM: " + AInfo['SOLAR - Mounting System'] + "\n\n"
+			+ "SYSTEM OUTPUT (kW DC): " + AInfo['SOLAR - System Output'] + "\n\n" + "TRENCHING / GRADING: " + AInfo['SOLAR - Trenching or Grading'] + " "
+			+ AInfo['SOLAR - Trenching or Grading Desc'];
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Electrical") 
-	{
+	if (AInfo['Scope of Work ACA'] == "Electrical Service") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "CURRENT PANEL AMPERAGE: " + AInfo['ELECTRICAL- Current Panel Amperage'] + "\n\n" 
-		+ "PROPOSED PANEL AMPERAGE: " + AInfo['ELECTRICAL - Proposed Panel Amperage'] + "\n\n" + "CHANGE OUT / NEW: " 
-		+ AInfo['ELECTRICAL - Change Out or New'] + " - " + AInfo['ELECTRICAL - Work Being Performed'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "PANEL AMPERAGE: " + AInfo['ELECTRICAL- Panel Amperage'] + "\n\n"
+			+ "SERVICE LOCATION CHANGE? " + AInfo['ELECTRICAL- Service Location Change'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Mechanical") 
-	{
+	if (AInfo['Scope of Work ACA'] == "HVAC Change Out") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "NEW / REPLACEMENT: " + AInfo['MECHANICAL - New or Replacement'] + "\n\n" 
-		+ "# OF SYSTEMS: " + AInfo['MECHANICAL - Number of Systems'] + "\n\n" + "DUCT AFFECTED: " + AInfo['MECHANICAL - Duct Affected'] + "\n\n" 
-		+ "SYSTEM TYPE: " + AInfo['MECHANICAL - System Type'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF SYSTEMS: " + AInfo['MECHANICAL - Number of Systems'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Plumbing") 
-	{
+	if (AInfo['Scope of Work ACA'] == "Gas Meter Change Out") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "GAS TYPE: " + AInfo['PLUMBING - Gas Type'] + "\n\n" 
-		+ "WORK LOCATION: " + AInfo['PLUMBING - Work Location'] + "\n\n" + "TYPE / FEET / SIZE OF PIPE: " + AInfo['PLUMBING - Pipe Type Feet Size'] + "\n\n" 
-		+ "EQUIPMENT SERVICED: " + AInfo['PLUMBING - Equipment Serviced'] + "\n\n" + "EQUIPMENT DEMAND: " + AInfo['PLUMBING - Equipment Demand'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "SERVICE LOCATION CHANGE? " + AInfo['PLUMBING - Work Location'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Water Heater") 
-	{
+	if (AInfo['Scope of Work ACA'] == "Water Heater") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "HEAT SOURCE: " + AInfo['WATERHEATER - Heat Source'] + "\n\n" 
-		+ "REPLACEMENT / ADDITIONAL: " + AInfo['WATERHEATER - Replacement or Additional'] + "\n\n" + "TYPE: " + AInfo['WATERHEATER - Type'] + "\n\n" 
-		+ "SIZE (gallons): " + AInfo['WATERHEATER - Size'] + "\n\n" + "UNIT LOCATION: " + AInfo['WATERHEATER - Unit Location'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "HEAT SOURCE: " + AInfo['WATERHEATER - Heat Source'] + "\n\n"
+			+ "REPLACEMENT / ADDITIONAL: " + AInfo['WATERHEATER - Replacement or Additional'] + "\n\n" + "TYPE: " + AInfo['WATERHEATER - Type'] + "\n\n"
+			+ "SIZE (gallons): " + AInfo['WATERHEATER - Size'] + "\n\n" + "UNIT LOCATION: " + AInfo['WATERHEATER - Unit Location']
+			+ "NUMBER OF SQUARES: " + AInfo['WATERHEATER - Number of Squares'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Reroof") 
-	{
+	if (AInfo['Scope of Work ACA'] == "Reroof") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "STRUCTURE: " + AInfo['REROOF - Structure Being Reroofed'] + "\n\n" 
-		+ "MATERIAL / ASSEMBLY: " + AInfo['REROOF - Material or Assembly'] + "\n\n" + "CURRENT ROOF: " + AInfo['REROOF - Current Roof Covering'] + "\n\n" 
-		+ "OVERLAYING EXISTING: " + AInfo['REROOF - Overlay Existing Roof'] + "\n\n" + "# OF EXISTING LAYERS: " + AInfo['REROOF - Number of Existing Layers'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "STRUCTURE: " + AInfo['REROOF - Structure Being Reroofed'] + "\n\n"
+			+ "MATERIAL / ASSEMBLY: " + AInfo['REROOF - Material or Assembly'] + "\n\n" + "CURRENT ROOF: " + AInfo['REROOF - Current Roof Covering'] + "\n\n"
+			+ "OVERLAYING EXISTING: " + AInfo['REROOF - Overlay Existing Roof'] + "\n\n" + "# OF EXISTING LAYERS: " + AInfo['REROOF - Number of Existing Layers'] + "\n\n"
+			+ "NUMBER OF SQUARES: " + AInfo['REROOF - Number of Squares'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Window Change Out") 
-	{
+	if (AInfo['Scope of Work ACA'] == "Window/Door Change Out") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# WINDOWS BEING REPLACED: " + AInfo['WINDOWCHANGE - Windows Being Replaced'] + "\n\n" 
-		+ "FRAME TYPE: " + AInfo['WINDOWCHANGE - Window Frame'] + "\n\n" + "RETROFIT WINDOWS: " + AInfo['WINDOWCHANGE - Retrofit'] + "\n\n" 
-		+ "SIZE CHANGES: " + AInfo['WINDOWCHANGE - Size Changes'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF WINDOWS/DOORS REPLACED: " + AInfo['WINDOWCHANGE - Windows Being Replaced'] + "\n\n"
+			+ "CHANGES IN WINDOW/DOOR HEADER SIZE? " + AInfo['WINDOWCHANGE - Size Changes'] + "\n\n";
 	}
 
-	if (varUpdateWorkDesc) 
-	{
+	if (AInfo['Scope of Work ACA'] == "Electric Vehicle Charging Station (EVCS)") {
+		varUpdateWorkDesc = true;
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF EVCS UNITS: " + AInfo['EVCS Units Qty'] + "\n\n"
+			+ "SUBPANEL BEING INSTALLED? " + AInfo['EVCS Subpanel Being Installed'] + "\n\n";
+	}
+
+	if (AInfo['Scope of Work ACA'] == "Siding") {
+		varUpdateWorkDesc = true;
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "SIDING SQUARE FEET: " + AInfo['SIDING - Square Feet'] + "\n\n";
+
+	}
+
+
+
+	if (varUpdateWorkDesc) {
 		updateWorkDesc(varNewWorkDesc);
 	}
-	
-	editAppSpecific("Application Received","Online");
+
+	editAppSpecific("Application Received", "Online");
 	editAppSpecific("Primary Plan Check Contact", "Agent");
-	editAppSpecific("Plan Check Expiration",dateAdd(null,182));
-	
-	if (AInfo['ParcelAttribute.COUNTYPROP'] == "COUNTYPROP" || AInfo['ParcelAttribute.COUNTYPROP'] == "County Property") 
-	{
+	editAppSpecific("Plan Check Expiration", dateAdd(null, 182));
+
+	if (AInfo['ParcelAttribute.COUNTYPROP'] == "COUNTYPROP" || AInfo['ParcelAttribute.COUNTYPROP'] == "County Property") {
 		emailParameters = aa.util.newHashtable();
 		getRecordParams4Notification(emailParameters);
-		sendNotification("noreply@placer.ca.gov","",null, "REAL_ESTATE_SVCS_NOTIFICATION", emailParameters, null);
+		sendNotification("noreply@placer.ca.gov", "", null, "REAL_ESTATE_SVCS_NOTIFICATION", emailParameters, null);
 	}
-	
+
 	var wfProcess = "";
-	try
-	{
+	try {
 		var isWfProcess = getAppProcessCode(capId);
 		logDebug("process code is " + isWfProcess);
-		if(isWfProcess) 
-		{ 
+		if (isWfProcess) {
 			wfProcess = isWfProcess;
 			logDebug("wfProcess = " + wfProcess);
 		}
 	}
 	catch (err) {
 		logDebug("A JavaScript Error occured: " + err.message + " at line " + err.lineNumber + " stack: " + err.stack);
-		aa.sendMail("noreply@placer.ca.gov","tdunn@truepointsolutions.com", "", "Testing CTRCA:Building try error ", err.message);
-	}		
-	if(wfProcess == "BLD_20230501_MAIN")
-	{
-		if(matches(AInfo["Project Office"],"",null,undefined))
-		{
+		aa.sendMail("noreply@placer.ca.gov", "tdunn@truepointsolutions.com", "", "Testing CTRCA:Building try error ", err.message);
+	}
+	if (wfProcess == "BLD_20230501_MAIN") {
+		if (matches(AInfo["Project Office"], "", null, undefined)) {
 			var projectOffice = getAppSpecific("Project Office");
-		} else{
+		} else {
 			var projectOffice = AInfo["Project Office"];
-		}		
+		}
 		var notificationTemplate = "NEW_ONLINE_PERMIT_SUBMITTED";
 		var cdrEmail = "OnlineBLDPermits@placer.ca.gov";
-		var contactTypes = new Array("Applicant","Owner");
+		var contactTypes = new Array("Applicant", "Owner");
 		iCon = null;
 		var contactArray = new Array();
 		contactArray = getContactArray();
-		for (iCon in contactArray) 
-		{
-			if (exists(contactArray[iCon]["contactType"],contactTypes))
-			{			
+		for (iCon in contactArray) {
+			if (exists(contactArray[iCon]["contactType"], contactTypes)) {
 				// converted from branch("ES_EMAIL_NEW_ONLINE_PERMIT")
 				params = aa.util.newHashtable();
-				tContact =contactArray[iCon];
+				tContact = contactArray[iCon];
 				getRecordParams4NotificationJM(params);
-				getContactParams4Notification(params,tContact);
+				getContactParams4Notification(params, tContact);
 				aa.print("ContactName: " + tContact["firstName"] + " " + tContact["lastName"]);
 				getPrimaryAddressLineParam4Notification(params);
-				if(projectOffice = "Tahoe") cdrEmail = "TahoeCounter@placer.ca.gov";
-				addParameter(params,"$$cdrEmail$$",cdrEmail);			
+				if (projectOffice = "Tahoe") cdrEmail = "TahoeCounter@placer.ca.gov";
+				addParameter(params, "$$cdrEmail$$", cdrEmail);
 				emailSendFrom = null;
 				emailTo = null;
 				emailCC = null;
@@ -211,15 +205,29 @@ if(publicUser)
 				emailSendFrom = "";
 				emailTo = tContact["email"];
 				emailCC = "";
-				if (!matches(tContact["email"],null,"",undefined) && !appMatch("Building/Residential/PV Solar/*")) 
-				{
-					sendNotification(emailSendFrom,emailTo,emailCC,notificationTemplate,params,report);
+				if (!matches(tContact["email"], null, "", undefined) && !appMatch("Building/Residential/PV Solar/*")) {
+					sendNotification(emailSendFrom, emailTo, emailCC, notificationTemplate, params, report);
 				}
 			}
 		}
 	}
 }
-sendResult = aa.sendMail("noreply@placer.ca.gov","tdunn@truepointsolutions.com","","Test: PLACERCO CTRCA Builing for wf process is" + wfProcess, debug);
+
+if (publicUser && calcValue >= 5000000) {
+	logDebug("Adding Standard Condition: Project valuation exceeds $5M ...");
+	addStdCondition("Building - Notification", "Project Valuation Exceeds $5M", "", "");
+}
+
+
+if (publicUser) {
+	if (matches(appTypeArray[2], "Full Review","Master") && appTypeArray[3] != "Revision") { 
+		updateFee("0901", "ADMIN", "FINAL", 1, "N");
+		updateFee("0902", "ADMIN", "FINAL", 1, "N");
+	}
+}
+
+
+sendResult = aa.sendMail("noreply@placer.ca.gov", "tdunn@truepointsolutions.com", "", "Test: PLACERCO CTRCA Builing for wf process is" + wfProcess, debug);
 
 /*====================================
 Notes

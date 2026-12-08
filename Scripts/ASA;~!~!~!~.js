@@ -12,6 +12,8 @@
 | Notes   : Abe   01/26/2026 created 3.0 version
 |         : Abe   01/26/2026 Added IT Request# 2584 - Notification sent for parecels with "PCCP Application Required" condition when converting from temp to real
 |         : Abe   04/272026  uodated Item# 2584 and added parcelConditionExists_PCO()
+|         : Abe   12/08/2026 Updated for parcel condition check logic
+|
 |
 /======================================================================================================*/
 logDebug("Running ASA:*/*/*/* ...");
@@ -19,7 +21,9 @@ logDebug("Running ASA:*/*/*/* ...");
 if (!publicUser) {
     //IT Request# 2584    
     
-    if (parcelConditionExists_PCO("PCCP-General Condition", "PCCP Authorization Required", "Applied")) {
+    var parcelCondArr = getParcelConditions("PCCP-General Condition", "Applied", "PCCP Authorization Required", "Notice");
+
+    if (parcelCondArr.length > 0) {
 
         var emailTemplate = "PCCP_APPLICATION_REQUIRED_NOTICE";
         var emailTo = "";
