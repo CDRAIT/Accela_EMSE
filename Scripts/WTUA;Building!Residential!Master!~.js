@@ -26,6 +26,7 @@
 |         : TDunn 07/15/2026 added in possession date rules
 |         : TDunn 08/13/2026 added in possession date rules for Submittal Review for Revisions and Deferred creation
 |         : TDunn 08/25/2026 deployed to production
+|         : Abe   12/07/2026 updated 0913 fee to new fee code B-0034PC (Fee Study)
 |
 /--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
@@ -555,7 +556,7 @@ if(wfProcess == "BLD_PLNCHK_20241222")
 			if(AInfo["Total Hours Charged"] > 0)
 			{
 				feeQty = AInfo["Total Hours Charged"];
-				if(matches(AInfo["Assess Fee"],"Y","YES","Yes") && appTypeArray[3] == "Revision") {addFee("0913","B_RES","FINAL",feeQty,"N",pCapId);}
+				if(matches(AInfo["Assess Fee"],"Y","YES","Yes") && appTypeArray[3] == "Revision") {addFee("B-0034PC","BLD_MISC","FINAL",feeQty,"N",pCapId);}
 			}			
 			
 			// New block for setting reminder/due dates for Preissuance tasks
@@ -580,7 +581,7 @@ if(wfProcess == "BLD_PLNCHK_20241222")
 			if(matches(AInfo["Assess Fee"],"Yes","Y","YES") && AInfo["Total Hours Charged"] > 0 && appTypeArray[3] == "Revision") 
 			{
 				feeQty = AInfo["Total Hours Charged"];
-				addFee("0913","B_RES","FINAL",feeQty,"N",pCapId);
+				addFee("B-0034PC","BLD_MISC","FINAL",feeQty,"N",pCapId);
 			}
 			setTask(wfTask,"N","Y");
 			var preIssueListWD = lookup("PLAN REVIEW - REQUIRED REVIEWS","PRE4MASTER"); // Get list of preissuance tasks

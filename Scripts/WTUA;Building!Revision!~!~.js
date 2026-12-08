@@ -54,7 +54,9 @@
 |         : TDunn 03/05/2026 added Approval Notification to applicant, Owner
 |         : TDunn 07/13-15/2026 added In possession date rules and new assignments
 |         : TDunn 08/11-13/2026 updated sequencing of in possession related updates
-| 
+|         : Abe   12/07/2026 updated 0913 fee to new fee code B-0034PC (Fee Study)
+|         : Abe   12/07/2026 //FIXME: updated PARK fee from P_PLN to new fee code (Fee Study)
+| 	
 /---------------------------------------------------------------------------------------------------------------------------------*/
 
 if(matches(currentUserID,"TDUNN","EAFTAHI","MHELVIC"))
@@ -1059,7 +1061,7 @@ if(matches(appTypeArray[1],"Revision") && wfProcess == "BLD_20231116_REV")
 			saveCapId = capId;
 			capId = pCapId;
 			
-			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}
+			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}  //FIXME: verify fee code for Park Fee
 			if(matches(AInfo["Employee Accommodation Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG EAF","AFFORDABLE HOUSING","FINAL",1,"N");}
 			if(matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
 			if(matches(AInfo["Affordable Housing Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG AHF","AFFORDABLE HOUSING","FINAL",1,"N");}
@@ -1310,7 +1312,7 @@ if(matches(appTypeArray[1],"Revision") && wfProcess == "BLD_20231116_REV")
 				{
 					addStdCondition("Fire - Prevent Final / Completion","Fire LPG Article 15.12 Inspections Required",pCapId);
 				}
-				if(AInfo["LPG Tank"] == "Above Ground" && !feeExists("915","NEW","INVOICED"))
+				if(AInfo["LPG Tank"] == "Above Ground" && !feeExists("9015","NEW","INVOICED"))
 				{
 					updateFee("9015","FIRE PLANNER FEES","FINAL",1,"N");
 				}
@@ -1698,7 +1700,9 @@ if(matches(appTypeArray[1],"Revision") && wfProcess == "BLD_20231116_REV")
 			if(matches(TsiInfo[wfProcess + "." + wfTask + "." + "Assess Fee"],"Y","YES","Yes") && TsiInfo[wfProcess + "." + wfTask + "." + "Total Hours Charged"] > 0)
 			{
 				feeQty = TsiInfo[wfProcess + "." + wfTask + "." + "Total Hours Charged"];
-				addFee("0913","B_RES","FINAL",feeQty,"N",pCapId);
+				//addFee("0913","B_RES","FINAL",feeQty,"N",pCapId);
+				addFee("B-0034PC","BLD_MISC","FINAL",feeQty,"N",pCapId);
+
 			}
 			useTaskSpecificGroupName = false;
 		}
