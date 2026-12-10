@@ -116,5 +116,6 @@
                                     - generateNoticeToStaff
                                     - generateStormFloodNotice
 
+|   12/10/2026 MH   >> add deactivateTaskComplete (deactivates task but sets to complete for the UI view)
 |
 /---------------------------------------------------------------------------------------------------------------------------------------------------------*/
