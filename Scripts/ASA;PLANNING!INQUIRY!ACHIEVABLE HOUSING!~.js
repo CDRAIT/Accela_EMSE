@@ -1,5 +1,5 @@
 /*=============================================================================================
-| Program : ASA:Planning/Inquiry/Achievable Housing/NA
+| Program : ASA:Planning/Inquiry/Achievable Housing/~.js
 |
 | Event   : ApplicationSubmitAfter
 |
@@ -10,8 +10,8 @@
 | Requires: EMSE 3.0 and Standard Choice: "EMSE_EXECUTE_OPTIONS": "SCRIPT" to be Active.
 |
 | Notes   
-|         : Abe   06/22/2026  Added IT Request # 2887    Added the branch
-|         
+|         : Abe   06/22/2026  Added IT Request # 2887    Added the branch and uploaded to gitHub
+|         : Abe   12/14/2026 Synced to PROD
 |
 /=============================================================================================*/
 showDebug = false; showMessage = false;
@@ -19,7 +19,7 @@ showDebug = false; showMessage = false;
 if(currentUserID == "EAFTAHI") {
 	showDebug = 1;
 }
-logDebug("Running ASA:Planning/Inquiry/Achievable Housing ...");
+logDebug("Running ASA:Planning/Inquiry/Achievable Housing/~ ...");
 
 
 //IT Request # 2887 - PLN Housing - 
@@ -31,7 +31,7 @@ if (!publicUser) {
 	}
 
 	
-    var emailTemplate = "MESSAGE_RECEIPT_PLANNING";
+    var emailTemplate = "PLN_HOUSING_INQUIRY_RECEIPT_NOTIFICATION";
     var emailParams = aa.util.newHashtable();
     var emailTo = getAppSpecific("Project Office") == "Tahoe" ? "onlinePlnPermitsTahoe@placer.ca.gov" : "onlinePlnPermits@placer.ca.gov";
     var emailCc = "";    
@@ -45,6 +45,3 @@ if (!publicUser) {
 }
 
 //End of IT Request # 2887
-
-
-

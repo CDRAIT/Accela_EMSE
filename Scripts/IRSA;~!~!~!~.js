@@ -1,5 +1,5 @@
 /*----------------------------------------------------------------------------------------------------------------/
-| Program : IRSA:~/~/~/~  (actually *s not tilde)
+| Program : IRSA;~!~!~!~  (actually *s not tilde)
 | Event   : InspectionResultSubmitAfter
 |
 | Client  : Placerco, CA
@@ -27,6 +27,7 @@
 |         : Abe   03/10/2026 Added AInfo['ParcelAttribute.ELECTRIC UTILITY'] check to the 515 ESS inspection result controls (IT Req# 3221)
 |         : Abe   04/08/2026 replaced aa.finance.reCalculateFees() with recalcFees(capItem) - Req# 2787 - error on adding re-inspection fee (0910)
 |         : Abe   12/07/2026 Updated 0910 Fee (fee Study)
+| 
 /-----------------------------------------------------------------------------------------------------------------*/
 if (matches(currentUserID,"JMCKENZI","TDUNN","EAFTAHI")) 
 {
@@ -36,7 +37,6 @@ if (matches(currentUserID,"JMCKENZI","TDUNN","EAFTAHI"))
 // Initialize appTypeArray for conditional branching
 var	appTypeString = "";
 var	appTypeArray = new Array();
-var capIDString = "";
 if(capId != null){
 	capIDString = capId.getCustomID();
 	cap = aa.cap.getCap(capId).getOutput();
@@ -62,8 +62,10 @@ if(trpaFlag.indexOf("Tahoe Regional") > -1)
 if(matches(vEventName,"InspectionResultModifyAfter"))
 {
 	// Controls for Building
-	if(appTypeArray[0] == "Building")
-	{		
+	if (appTypeArray[0] == "Building") {
+		if (matches(capStatus, "Issued", "Issued - Awaiting Signature") && inspResult == "Final Pass")
+			closeTask("Inspection", "Construction Complete", "Building Granted a Final Pass", " ", "BLD_20230501_MAIN");
+
 		if (lookup("Group Inspection Lookup",inspType) != null) 
 		{
 			varInspList = lookup("Group Inspection Lookup",inspType);
@@ -187,7 +189,7 @@ if(matches(vEventName,"InspectionResultSubmitAfter","V360InspectionResultSubmitA
 		logDebug("Running Inspection result rules for Building");
 		if (inspResult == "Final Pass") {
 			closeTask("Inspections","Construction Complete","Building Granted a Final Pass"," ","BLD_20181201_MAIN");
-			closeTask("Inspections","Construction Complete","Building Granted a Final Pass"," ","BLD_20230501_MAIN");
+			closeTask("Inspection","Construction Complete","Building Granted a Final Pass"," ","BLD_20230501_MAIN");
 			//aa.sendMail(defaultFrom, "eaftahi@placer.ca.gov", "", "IRSA:TRACT Homes - IT Request # 2083 ", debug);
 			//Abe 04/08/2025: IT Req# 2340
 			if (appTypeArray[3] == "Solar App")
@@ -278,6 +280,7 @@ if(matches(vEventName,"InspectionResultSubmitAfter","V360InspectionResultSubmitA
 			{
 				//addFee("0910","B_RES","FINAL",1,"Y");
 				updateFee("B-0034IN","BLD_MISC","FINAL",1,"Y");
+
 				//aa.finance.reCalculateFees();
 				recalcFees(capId);
 				
