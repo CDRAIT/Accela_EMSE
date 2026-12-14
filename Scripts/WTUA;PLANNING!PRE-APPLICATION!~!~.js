@@ -254,16 +254,14 @@ if(wfStatus == "Pre-Application Complete")
 //        INTERNAL FUNCTIONS FOR THIS SCRIPT ----
 //#region =================================================
 
-//FIXME:Move to INCLUDES_CUSTOM
-
-
 /**
- * This function gets the pre-development altId from the ACA/AA, validates if it exists and in "Complete" status.
- * Then it lerates the existing pre-development record to the minor project record.
- * Minor pre-development record is the record that is being created on the current WTUA event (cCapId in the WTUA event.)
  * 
+ * @description This function gets the pre-development altId from the ACA/AA, validates if it exists and in "Complete" status. 
+ * @description Then relates the existing pre-development record to the record being created on the current WTUA event (cCapId in the WTUA event)
+ * @author Abe 12/12/2026
  * @param {String} preDevProjectAltId 
  * @param {object} minorProjectCapId - The Cap ID object of the minor project record.
+ * @returns {void} This function does not return a value.
  */
 function validateConnectPreDevProject4Planning(preDevProjectAltId, minorProjectCapId) {
 	var predevCapId = null;

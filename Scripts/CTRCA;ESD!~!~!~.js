@@ -29,11 +29,9 @@ var varAutoInvoiceFees = "N"
 if (publicUser) {
     if (matches(appTypeArray[1], "Grading Permit")) {
         //No default fee assign to GP
-
-        //NOTE: Exemption Verification Fee added to all Grading Permits from PLANNING Fee Schedule
-        //FIXME: Confirm the PLANNING fee schedule name
+               
         logDebug("Will be adding PL-EXV fee here to all GP - currently commented ...");
-        //addFee("PL-EXV", "PLANNING", "FINAL", 1, varAutoInvoiceFees);
+        addFee("PL-EXV", "PLN", "FINAL", 1, varAutoInvoiceFees);
     }
 
     if (matches(appTypeArray[1], "Record of Survey")) {
@@ -41,11 +39,11 @@ if (publicUser) {
         addFee("EROS", "ESD", "FINAL", 1, varAutoInvoiceFees);
     }
 
-    // Adding New TECH Fee (only two Rec Types on  ACA)
-    //NOTE: ESD TECH-FEE Exemptions, as of 11/20/2026: ESECURITY, EWINTERIZ
+    
+    //ESD TECH-FEE Exemptions, as of 11/20/2026: ESECURITY, EWINTERIZ
     logDebug("Adding TECH-FEE ...");
     if (matches(appTypeArray[1], "Grading Permit", "Record of Survey")) {
-        addFee("TECH-FEE", "ACCOUNTING", "FINAL", 1, varAutoInvoiceFees);
+        addFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
     }
 }  
 //#endregion FEE CALCULATIONS

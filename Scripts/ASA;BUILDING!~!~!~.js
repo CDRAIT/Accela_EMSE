@@ -35,7 +35,7 @@
 |         : Abe   11/18/2026 added general building fees to Fee section
 |         : Abe   12/07/2026 Added $5M valuation condition/flag
 |         : Abe   12/07/2026 added 0901 & 0902 if Full Review or Master
-|
+|         : Abe   12/08/2026 Removed adding TECH-FEE from PV SOLAR applications
 |
 /=============================================================================================*/
 if (matches(currentUserID, "MHELVICK", "JMCKENZI", "EAFTAHI")) { showDebug = 1; }
@@ -293,7 +293,7 @@ if (AInfo['ParcelAttribute.DC'] != null && matches(appTypeArray[2], "Full Review
 }
 
 logDebug("Adding TECH-FEE to the record ...");
-if (!matches(appTypeArray[1], "Deferred Submittal", "Inspection", "Revision") && appTypeArray[3].indexOf("Revision") == -1) {
+if (!matches(appTypeArray[1], "Deferred Submittal", "Inspection", "Revision") && appTypeArray[3].indexOf("Revision") == -1 && appTypeArray[2] != "PV Solar")  {
 	addFee("TECH-FEE", "ADMIN", "FINAL", 1, "N");
 }
 

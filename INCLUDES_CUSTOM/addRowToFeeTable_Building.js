@@ -12,7 +12,7 @@ function addRowToFeeTable_Building(vTableName, vDesc, vQty, vNotes) {
 	var tempTable = new Array();
 	var newRow = {};
 	newRow["Work Performed/Occupancy Group"] = vDesc;
-	newRow["Qty"] = vQty;
+	newRow["Qty"] = vQty.toString();
 	newRow["Notes"] = vNotes;
 	tempTable.push(newRow);
 	addASITable(vTableName, tempTable);

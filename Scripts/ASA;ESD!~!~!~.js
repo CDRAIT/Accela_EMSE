@@ -22,8 +22,8 @@
 |         : Abe   10/23/2026 added ASA:ESD/Parcel Map/~/~ stdChoice and disabled
 |         : Abe   10/26/2026 commented fee automation associated with depricated Fee items
 |         : Abe   11/20/2026 added last FEE STUDY updates and sent to NP1 and database(EMSE TOOL)
-|         : Abe   11/23/2026 //FIXME: Will convert ASA;ESD!~!~!~ stdChoice to EMSE Script soon. It includes followings:
-|                                   : "ES_COPY_GEO_TO_ASI", "ES_GEO_MESSAGE", "updateRefParcelToCap(), "ES_CONTACTUPDATEAFTER"
+|         : Abe   12/11/2026 added ASA;ESD!~!~!~ stdChoice and disabled it. Added the followings:
+|                            "ES_COPY_GEO_TO_ASI", "ES_GEO_MESSAGE", "updateRefParcelToCap(), "ES_CONTACTUPDATEAFTER"
 |
 /=============================================================================================*/
 showDebug = false; showMessage = false;
@@ -70,6 +70,13 @@ else if (AInfo["ParcelAttribute.BLDRESPONSE"] == "Auburn") {
 	editAppSpecific("Project Office", "Auburn");
 	vProjectOffice = "Auburn";
 }
+
+//added from ASA;ESD!~!~!~ stdChoice
+updateRefParcelToCap();
+copyGeoToASI();
+geoMessage();
+createRefContactsFromCapContactsAndLink(capId,null,null,false,true,comparePeopleGeneric);
+
 //#endregion VARIABLES INITIALIZATION
 
 //#region =================================================
@@ -110,9 +117,8 @@ if (!publicUser) {
 		if (varGradingType == "Engineered") addFee("EGPENGPLANS", "ESD", "FINAL", 1, varAutoInvoiceFees);
 		if (varGradingType == "Pond") addFee("EGPPOND", "ESD", "FINAL", 1, varAutoInvoiceFees);
 
-		//FIXME:  Fee schedule of "Exemption Verification Fee" 
-		logDebug("Will be adding PL-EXV fee here to all GP - currently commented ...");
-		//updateFee("PL-EXV", "PLANNING", "FINAL", 1, varAutoInvoiceFees);
+		logDebug("Adding PL-EXV from PLN schdl ...");
+		updateFee("PL-EXV", "PLN", "FINAL", 1, varAutoInvoiceFees);
 
 		//Abe 10/23/2026: added assignCap from ASA:ESD stdChoice
 		if (matches(vProjectOffice, "Auburn", ""))
@@ -158,21 +164,23 @@ if (!publicUser) {
 
 	}
 
-	//NOTE:Adding TECH-FEE
-	//NOTE: ESD TECH-FEE Exemptions, as of 11/20/2026: ESECURITY, EWINTERIZ	
+	
+	//ESD TECH-FEE Exemptions, as of 11/20/2026: ESECURITY, EWINTERIZ	
 	logDebug("Adding TECH-FEE ...");
 	if (matches(appTypeArray[1], "Final Subdivision Map", "Grading Permit", "Improvement Plan Revision", "Parcel Map", "Record of Survey")) {
-		addFee("TECH-FEE", "ACCOUNTING", "FINAL", 1, varAutoInvoiceFees);
+		addFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
 	}
 	if (appTypeArray[1] == "Improvement Plan" && matches(AInfo["Improvement Plan Type"], "Utility", "BFAT")) {
-		addFee("TECH-FEE", "ACCOUNTING", "FINAL", 1, varAutoInvoiceFees);
+		addFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
 	}
 }
+//#endregion FEE CALCULATIONS
+
 
 
 /*** 
  * 
- * Abe - 10/26/2026 >> Commented automation associated with depricated Fee codes
+ * Abe - 10/26/2026 >> Commented depricated Fee codes
  * 
  * 		 
 addFee("DMMICROFLM", "ESD", "FINAL", 1, varAutoInvoiceFees);		

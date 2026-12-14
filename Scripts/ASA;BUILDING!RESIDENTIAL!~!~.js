@@ -107,9 +107,7 @@ if (appTypeArray[2] == "Master") {
 if (appTypeArray[2] == "Limited") {
 	varLookupTable = "SDL: BLD RES LMTD SoW";	
 }
-if (appTypeArray[3] == "Solar App") {
-	varLookupTable = "SolarApp Scope of Work";	
-}
+
 logDebug("Fee lookup table is " + varLookupTable);
 
 if(!publicUser){
@@ -141,8 +139,8 @@ if(!publicUser){
 		updateFee("0756", "BLD_IMPACT_FEES", "FINAL", feeQty, "N");
 	}
 
-	//Update fee QTY for "HVAC Change Out" on Limited - IT Req# 2493
-	if(AInfo["Scope of Work ACA"] == "HVAC Change Out" && AInfo["MECHANICAL - Number of Systems"] > 1) {
+	//Update fee QTY for "Mechanical" on Limited - IT Req# 2493
+	if(AInfo["Scope of Work"] == "Mechanical" && AInfo["MECHANICAL - Number of Systems"] > 1) {
 		//M-0001PC,M-0001IN
 		updateFee("M-0001PC", "BLD_MEP", "FINAL", (AInfo["MECHANICAL - Number of Systems"] *1) , "N");
 		updateFee("M-0001IN", "BLD_MEP", "FINAL", (AInfo["MECHANICAL - Number of Systems"] *1) , "N");

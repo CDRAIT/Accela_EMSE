@@ -15,7 +15,7 @@
 |         : Abe 11/29/2026 Synced to PROD
 |                          Added Fee Study logic 
 |                          Disabled  stdChoice ASIUA:Planning/Project/~/~ and added here
-|
+|         : Abe 12/09/2026 changed the shortNotes to Primary Entitlement only 
 /=============================================================================================*/
 showDebug = false; showMessage = false;
 if (matches(currentUserID, "EAFTAHI")) { showDebug = 1; }
@@ -35,7 +35,8 @@ if (typeof (PROJECT) == "object")
     for (thisRow in PROJECT) {
         var vEntitlement = null;
         var tableRow = PROJECT[thisRow];
-        vEntitlement = tableRow["Entitlement"];
+        if (tableRow["Primary"] == "CHECKED")
+            vEntitlement = tableRow["Entitlement"];
         vShortNotes += vEntitlement + ";";
     }
 if (vShortNotes != null)
@@ -71,7 +72,7 @@ if (appTypeArray[1] != "Pre-Application" && matches(AInfo["ECSNotificationSent"]
 //#region =================================================
 //        FEE CALCULATIONS ----
 //#region =================================================
-var feeSchedule = "PLN"; //REVIEW: After determining the appropriate fee schedule
+var feeSchedule = "PLN"; 
 var feeQty = 1; // Default fee quantity
 var feePeriod = "FINAL";
 var varAutoInvoiceFees = "N";
@@ -177,192 +178,6 @@ if (!publicUser && appTypeArray[1] != "Pre-Application") {
 //        INTERNAL FUNCTIONS FOR THIS SCRIPT ----
 //#region =================================================
 
-//FIXME:Move to INCLUDES_CUSTOM
-
-function geoMessage() {
-    // Converted from branch("ES_GEO_MESSAGE")
-    varCount = 0;
-    mBody = "<font size = 3 color=ff000><b>This property is in: </b></font><br> ";
-    if (AInfo['ParcelAttribute.FLOODPLAIN'] != null) {
-        mBody = mBody + "the 100 Year Flood Plain<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.OVERFLIGHT'] != null) {
-        mBody = mBody + "the Airport Overflight Zone District<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.TRPA'] != null) {
-        mBody = mBody + "the Tahoe Regional Planning District<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.TAHOEBEACHES'] != null) {
-        mBody = mBody + "a Tahoe Beach Property zone<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.JURISDICTION'] != null) {
-        mBody = mBody + AInfo['ParcelAttribute.JURISDICTION'] + " Jurisdiction<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.BLUEOAKS'] != null) {
-        mBody = mBody + "the Blue Oaks Ranch Conservancy Easement<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.CLCA'] != null) {
-        mBody = mBody + "The Williamson Act<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.FIRE'] != null) {
-        mBody = mBody + AInfo['ParcelAttribute.FIRE'] + " fire district<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.PAHA'] != null) {
-        mBody = mBody + "a Potential Avalanche Hazard Area<br>";
-        varCount = varCount + 1;
-    }
-
-    if (AInfo['ParcelAttribute.CEMETARY'] != null) {
-        mBody = mBody + AInfo['ParcelAttribute.CEMETARY'] + " cemetery district<br>";
-        varCount = varCount + 1;
-    }
-
-    if (varCount > 0) {
-        mBody = mBody + "!";
-        showMessage = true;
-        comment(mBody);
-    }
-}
-
-function copyGeoToASI() {
-    // Converted from branch("ES_COPY_GEO_TO_ASI")
-    if (AInfo['ParcelAttribute.FLOODPLAIN'] != null) {
-        editAppSpecific("100 Year Flood Plain", AInfo['ParcelAttribute.FLOODPLAIN']);
-    } else {
-        editAppSpecific("100 Year Flood Plain", "No");
-    }
-
-    if (AInfo['ParcelAttribute.OVERFLIGHT'] != null) {
-        editAppSpecific("Airport Overflight Zone District", AInfo['ParcelAttribute.OVERFLIGHT']);
-    } else {
-        editAppSpecific("Airport Overflight Zone District", "No");
-    }
-
-    if (AInfo['ParcelAttribute.TRPA'] != null) {
-        editAppSpecific("TRPA", AInfo['ParcelAttribute.TRPA']);
-    } else {
-        editAppSpecific("TRPA", "No");
-    }
-
-    if (AInfo['ParcelAttribute.TAHOEBEACHES'] != null) {
-        editAppSpecific("Tahoe Beach Property", AInfo['ParcelAttribute.TAHOEBEACHES']);
-    } else {
-        editAppSpecific("Tahoe Beach Property", "No");
-    }
-
-    if (AInfo['ParcelAttribute.JURISDICTION'] != null) {
-        editAppSpecific("City Jurisdiction", AInfo['ParcelAttribute.JURISDICTION']);
-    } else {
-        editAppSpecific("City Jurisdiction", "NA");
-    }
-
-    if (AInfo['ParcelAttribute.BLUEOAKS'] != null) {
-        editAppSpecific("Blue Oaks Ranch Consv Easement", AInfo['ParcelAttribute.BLUEOAKS']);
-    } else {
-        editAppSpecific("Blue Oaks Ranch Consv Easement", "No");
-    }
-
-    if (AInfo['ParcelAttribute.CLCA'] != null) {
-        editAppSpecific("Williamson Act", AInfo['ParcelAttribute.CLCA']);
-    } else {
-        editAppSpecific("Williamson Act", "No");
-    }
-
-    if (AInfo['ParcelAttribute.FIRE'] != null) {
-        editAppSpecific("Fire District", AInfo['ParcelAttribute.FIRE']);
-    } else {
-        editAppSpecific("Fire District", "NA");
-    }
-
-    if (AInfo['ParcelAttribute.PAHA'] != null) {
-        editAppSpecific("Potential Avalanche Hazard Area", AInfo['ParcelAttribute.PAHA']);
-    } else {
-        editAppSpecific("Potential Avalanche Hazard Area", "No");
-    }
-
-    if (AInfo['ParcelAttribute.CEMETARY'] != null) {
-        editAppSpecific("Cemetery District", AInfo['ParcelAttribute.CEMETARY']);
-    } else {
-        editAppSpecific("Cemetery District", "NA");
-    }
-
-    if (AInfo['ParcelAttribute.ZONING'] != null) {
-        editAppSpecific("Zoning", AInfo['ParcelAttribute.ZONING']);
-    } else {
-        editAppSpecific("Zoning", "NA");
-    }
-
-    if (AInfo['ParcelAttribute.SCHOOL'] != null) {
-        editAppSpecific("Elementary School District", AInfo['ParcelAttribute.SCHOOL']);
-    } else {
-        editAppSpecific("Elementary School District", "NA");
-    }
-}
-
-function getScheduleFees(scheduleName) {
-    var format = aa.util.newQueryFormat();
-    var feesArr = new Array();
-    var fees = aa.finance.getFeeItemList(null, scheduleName, format);
-    if (fees.getSuccess()) {
-        var feesOutput = fees.getOutput();
-        for (var f in feesOutput) {
-            feesArr.push(feesOutput[f].getFeeCod());
-        }
-    }
-    return feesArr;
-}
-
-/**
- * Remove all existing fees from the specified fee schedule except the highest fee.
- *
- * @param {String} feeSchedule The fee schedule name to filter by
- * @param {object} capId The capId object for the record.
- * @return {void} Removes all but the highest fee item for the specified fee schedule.
- */
-function keepHighestFeeRemoveOthers(capId, feeSchedule) {
-
-
-    var scheduleFeesArr = getScheduleFees(feeSchedule);
-
-    var feeResult = aa.fee.getFeeItems(capId, null, "NEW");
-    if (feeResult.getSuccess()) {
-        var feeObjArr = feeResult.getOutput();
-    } else {
-        logDebug("**ERROR: getting fee items: " + feeResult.getErrorMessage());
-    }
-
-
-    var matched = [];
-    for (var index in feeObjArr) {
-        if (exists(feeObjArr[index].getFeeCod(), scheduleFeesArr)) {
-            matched.push(feeObjArr[index]);
-        }
-    }
-
-    matched.sort(function (a, b) {
-        return a.getFee() - b.getFee();
-    });
-
-    //highest fee amount is the last element in the sorted array, so we remove all except the last one
-    for (var i = 0; i < matched.length - 1; i++) {
-        removeFee(matched[i].getFeeCod(), "FINAL");
-    }
-}
+    //Moved keepHighestFeeRemoveOthers to INCLUDES_CUSTOM/keepHighestFeeRemoveOthers.js
 
 //#endregion INTERNAL FUNCTIONS FOR THIS SCRIPT
