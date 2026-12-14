@@ -68,6 +68,11 @@ if(wfTask == "Enforcement" && !matches(wfStatus,"Notes","Appealed","Resolved","R
 		editAppSpecific("Citation Number",tsiArray["Citation Number"]);
 	}
 }
+
+if(wfTask == "Hearing" && matches(wfStatus,"Citation Dismissed","Appeal Withdrawn")) {
+	deactivateTaskComplete("Hearing");
+	activateTask("Enforcement");
+}
 	
 
 if(wfTask == "Final Processing" && pCapId != null) 
