@@ -28,7 +28,7 @@
 *        "COMMENTS":  "",
 *        "R1_DISPLAY_ORDER":  "10",
 *        "R1_DISPLAY":  "10",
-*        "R1_SUB_GROUP":  "TECH_FEE",
+*        "R1_SUB_GROUP":  "TECH-FEE",
 *        "REC_DATE":  "2026-11-19 00:00:00.000",
 *        "REC_FUL_NAM":  "SVC_AGENT",
 *        "R1_GF_FEE_PERIOD": "FINAL",
@@ -59,31 +59,58 @@ var StartDate;
 
 var JSON_FEE_INSERT_FILENAME = "INCLUDES_FEE_DML_CONFIG";
 
-// Fields that must be present and non-blank on every JSON record for it to be inserted.
-// COMMENTS field is optional and can be blank or null
-var REQUIRED_FIELDS = ["SERV_PROV_CODE",
-    "R1_FEE_CODE",
-    "R1_GF_FEE_PERIOD",
-    "FEE_SCHEDULE_VERSION",
-    "R1_GF_COD",
-    "R1_GF_DES",
-    "R1_GF_CAL_PROC",
-    "R1_GF_FORMULA",
-    "R1_GF_UDES",    
-    "R1_DISPLAY_ORDER",
-    "R1_DISPLAY",
-    "R1_SUB_GROUP",
-    "REC_DATE",
-    "REC_FUL_NAM",
-    "R1_GF_FEE_PERIOD",
-    "REC_STATUS"
-];
+
 
 //#region =================================================
 //        MAIN PROCESS
 //#region =================================================
 
 var envsArr = loadEnvVars(true);
+var REQUIRED_FIELDS = new Array(); 
+
+var queryType = "INSERT";
+if(envsArr["Update or Insert?"].toUpperCase() == "UPDATE") {
+    // IT IS AN UPDATE OPERATION
+    queryType = "UPDATE";
+}
+
+
+// Fields that must be present and non-blank on every JSON record for it to be inserted.
+// COMMENTS field is optional and can be blank or null
+if (queryType === "INSERT") {
+    // For update operations, you might want to adjust the required fields
+    REQUIRED_FIELDS = ["SERV_PROV_CODE",
+        "R1_FEE_CODE",
+        "R1_GF_FEE_PERIOD",
+        "FEE_SCHEDULE_VERSION",
+        "R1_GF_COD",
+        "R1_GF_DES",
+        "R1_GF_CAL_PROC",
+        "R1_GF_FORMULA",
+        "R1_GF_UDES",
+        "R1_DISPLAY_ORDER",
+        "R1_DISPLAY",
+        //"R1_SUB_GROUP",
+        //"REC_DATE",
+        "REC_FUL_NAM",
+        "R1_GF_FEE_PERIOD",
+        "REC_STATUS"
+    ];
+}
+
+if (queryType === "UPDATE") {
+    // For update operations, you might want to adjust the required fields
+    REQUIRED_FIELDS = ["SERV_PROV_CODE",
+        "R1_FEE_CODE",        
+        "FEE_SCHEDULE_VERSION",
+        "R1_GF_COD",        
+        "R1_GF_CAL_PROC",
+        "R1_GF_FORMULA"
+    ];
+}
+
+
+
 var runJob = startJob();
 if (runJob) {
     //Put your code here...
@@ -190,10 +217,12 @@ function validateRecord(rec) {
         return { isValid: false, reason: "missing/blank required field(s): " + missingFields.join(", ") };
     }
 
+    if(queryType == "INSERT"){ 
     var displayOrderNum = Number(rec.R1_DISPLAY_ORDER);
     if (isNaN(displayOrderNum)) {
         return { isValid: false, reason: "R1_DISPLAY_ORDER is not numeric: '" + rec.R1_DISPLAY_ORDER + "'" };
     }
+}
 
     return { isValid: true, reason: "", displayOrder: displayOrderNum };
 }
@@ -216,6 +245,7 @@ function toStringOrEmpty(value) {
  */
 function insertRFeeItemsFromJson(jsonFileName) { 
 
+    var varFeeSubgroup = "TECH-FEE";
     var records;
     try {
         records = loadJSONConfig(jsonFileName);
@@ -229,7 +259,9 @@ function insertRFeeItemsFromJson(jsonFileName) {
         return;
     }
 
-    var insertSQL =
+    var sqlString = "";
+    if(queryType == "INSERT"){
+        sqlString =
         "INSERT INTO [RFEEITEM] " +
         "([SERV_PROV_CODE]" +
         ",[R1_FEE_CODE]" +
@@ -256,9 +288,23 @@ function insertRFeeItemsFromJson(jsonFileName) {
         ",[R1_GF_ACA_REQUIRED_FLAG]" +
         ",[R1_FEE_ALLOCATION_TYPE]" +
         ") VALUES (?,?,?,?, ?,?,?,?, ?,?,?,?, ?,?,?,?, ?,?,?,?, ?,?,?,?)";
+    }
+
+    if(queryType == "UPDATE"){
+        sqlString =
+        "UPDATE RFEEITEM SET " +
+        "R1_GF_CAL_PROC = ? " + ", " +
+        "R1_GF_FORMULA = ? " + ", " +
+        "R1_GF_UDES = ? " + 
+        "WHERE " + 
+        "SERV_PROV_CODE = ? AND " + 
+        "R1_FEE_CODE = ? AND "+
+        "R1_GF_COD = ? AND " +
+        "FEE_SCHEDULE_VERSION = ?";
+    }
 
     var conn = aa.db.getConnection();
-    var stmt = conn.prepareStatement(insertSQL);
+    var stmt = conn.prepareStatement(sqlString);
 
     var insertedCount = 0;
     var skippedCount = 0;
@@ -278,6 +324,18 @@ function insertRFeeItemsFromJson(jsonFileName) {
             }
 
             try {
+                if(queryType == "UPDATE"){
+                    //SET clause parameters
+                    stmt.setString(1, String(rec.R1_GF_CAL_PROC));
+                    stmt.setString(2, String(rec.R1_GF_FORMULA));
+                    stmt.setString(3, String(rec.R1_GF_UDES));
+                    //WHERE clause parameters
+                    stmt.setString(4, String(rec.SERV_PROV_CODE));
+                    stmt.setString(5, String(rec.R1_FEE_CODE));
+                    stmt.setString(6, String(rec.R1_GF_COD));
+                    stmt.setString(7, String(rec.FEE_SCHEDULE_VERSION));
+                }
+                if(queryType == "INSERT"){
 
                 stmt.setString(1, String(rec.SERV_PROV_CODE));
                 stmt.setString(2, String(rec.R1_FEE_CODE));
@@ -290,8 +348,8 @@ function insertRFeeItemsFromJson(jsonFileName) {
                 stmt.setString(9, toStringOrEmpty(rec.COMMENTS));
                 stmt.setString(10, parseNumberFromString(rec.R1_DISPLAY_ORDER));
                 stmt.setString(11, String(rec.R1_DISPLAY));
-                stmt.setString(12, toStringOrEmpty(rec.R1_SUB_GROUP));
-                stmt.setString(13, String(rec.REC_DATE));
+                stmt.setString(12, toStringOrEmpty(varFeeSubgroup));
+                stmt.setString(13, String(getTimestamp()));
                 stmt.setString(14, String(rec.REC_FUL_NAM));
                 stmt.setString(15, String(rec.R1_GF_FEE_PERIOD));
                 stmt.setString(16, String(rec.REC_STATUS));
@@ -303,15 +361,16 @@ function insertRFeeItemsFromJson(jsonFileName) {
                 stmt.setString(22, String(rec.ROUND_FEE_FLAG));
                 stmt.setString(23, String(rec.R1_GF_ACA_REQUIRED_FLAG));
                 stmt.setString(24, String(rec.R1_FEE_ALLOCATION_TYPE));
+                }
 
                 stmt.executeUpdate();
                 insertedCount++;
-                aa.print("INSERTED - " + rowLabel);
-                logDebug("INSERTED - " + rowLabel);
+                aa.print("INSERTED/UPDATED - " + rowLabel);
+                logDebug("INSERTED/UPDATED - " + rowLabel);
             } catch (insertEx) {
                 failedCount++;
-                aa.print("ERROR - " + rowLabel + " - insert failed: " + insertEx);
-                logDebug("ERROR - " + rowLabel + " - insert failed: " + insertEx);
+                aa.print("ERROR - " + rowLabel + " - insert/update failed: " + insertEx);
+                logDebug("ERROR - " + rowLabel + " - insert/update failed: " + insertEx);
             }
         }
     } finally {
@@ -321,17 +380,55 @@ function insertRFeeItemsFromJson(jsonFileName) {
 
     aa.print("-----------------------------------------");
     logDebug("-----------------------------------------");
-    aa.print("RFEEITEM import complete for: " + jsonFileName);
-    logDebug("RFEEITEM import complete for: " + jsonFileName);
+    aa.print("RFEEITEM import/update complete for: " + jsonFileName);
+    logDebug("RFEEITEM import/update complete for: " + jsonFileName);
     aa.print("  Total records in file: " + records.length);
     logDebug("  Total records in file: " + records.length);
-    aa.print("  Inserted successfully: " + insertedCount);
-    logDebug("  Inserted successfully: " + insertedCount);
+    aa.print("  Inserted/Updated successfully: " + insertedCount);
+    logDebug("  Inserted/Updated successfully: " + insertedCount);
     aa.print("  Skipped (validation):  " + skippedCount);
     logDebug("  Skipped (validation):  " + skippedCount);
     aa.print("  Failed (insert error): " + failedCount);
     logDebug("  Failed (insert error): " + failedCount);
 }
+
+
+/*=============================================================================================
+| Utility : timestampHelper.js
+|
+| Usage   : Gets the current JavaScript time and builds a timestamp string
+|           formatted as "YYYY-MM-DD HH:mm:ss.SSS" (e.g. 2026-11-24 12:32:49.403).
+|
+| Notes   : Written in ES5-compatible syntax (no padStart/template literals) so it
+|           can be dropped into EMSE/Accela scripts, which run on an older JS engine.
+|
+/=============================================================================================*/
+
+// Left-pads a number with zeros to the given width (e.g. pad(5, 2) => "05").
+function pad(num, width) {
+	var str = String(num);
+	while (str.length < width) {
+		str = "0" + str;
+	}
+	return str;
+}
+
+// Returns the current time as a "YYYY-MM-DD HH:mm:ss.SSS" timestamp string.
+function getTimestamp() {
+	var now = new Date();
+
+	var year = now.getFullYear();
+	var month = pad(now.getMonth() + 1, 2);
+	var day = pad(now.getDate(), 2);
+	var hours = pad(now.getHours(), 2);
+	var minutes = pad(now.getMinutes(), 2);
+	var seconds = pad(now.getSeconds(), 2);
+	var milliseconds = pad(now.getMilliseconds(), 3);
+
+	return year + "-" + month + "-" + day + " " + hours + ":" + minutes + ":" + seconds + "." + milliseconds;
+}
+
+
 
 
 //#endregion CUSTOM BATCH JOB FUNCTIONS
