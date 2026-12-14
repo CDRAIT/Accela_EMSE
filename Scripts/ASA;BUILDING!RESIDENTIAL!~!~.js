@@ -34,7 +34,7 @@
 |         : Abe     04/07/2026 Added IT Request# 2698
 |         : MHelvick 10/05/2026 Updates to SolarApp Fee Rules
 |         : Abe      12/02/2026 Updated IT Request# 2221 to the New scopes
-|		  : Abe      12/03/2026 Removed IT Request# 2698 - Permanent Membrane Structure
+|         : Abe      12/03/2026 Removed IT Request# 2698 - Permanent Membrane Structure
 |         : Abe      12/08/2026 Added fee study
 /================================================================================================================================*/
 if (matches(currentUserID,"MHELVICK","EAFTAHI")) {
