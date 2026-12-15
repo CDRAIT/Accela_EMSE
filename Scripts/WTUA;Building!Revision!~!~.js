@@ -55,7 +55,7 @@
 |         : TDunn 07/13-15/2026 added In possession date rules and new assignments
 |         : TDunn 08/11-13/2026 updated sequencing of in possession related updates
 |         : Abe   12/07/2026 updated 0913 fee to new fee code B-0034PC (Fee Study)
-|         : Abe   12/07/2026 //FIXME: updated PARK fee from P_PLN to new fee code (Fee Study)
+|         : Abe   12/07/2026 commented "PARK" fee from "P_PLN" schedule, there's no such a code in new fee schedule (fee Study)
 | 	
 /---------------------------------------------------------------------------------------------------------------------------------*/
 
@@ -1061,9 +1061,15 @@ if(matches(appTypeArray[1],"Revision") && wfProcess == "BLD_20231116_REV")
 			saveCapId = capId;
 			capId = pCapId;
 			
-			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}  //FIXME: verify fee code for Park Fee
+			// Abe 12/15/2026: Commented out Park Fee update as per Fee Study
+			//if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}  
+
 			if(matches(AInfo["Employee Accommodation Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG EAF","AFFORDABLE HOUSING","FINAL",1,"N");}
-			if(matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
+			//IT Req# 4076: Open Space Fee update based on app type
+			if(appTypeArray[1] == "Commercial" && matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
+			if(appTypeArray[1] == "Residential" && matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-RES","PCCP","FINAL",1,"N");}
+			//if(matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
+
 			if(matches(AInfo["Affordable Housing Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG AHF","AFFORDABLE HOUSING","FINAL",1,"N");}
 			// restore capId to current revision record
 			capId = saveCapId;
