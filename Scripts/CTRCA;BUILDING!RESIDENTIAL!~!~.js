@@ -132,7 +132,7 @@ if (publicUser) {
 		}
 
 		if (AInfo["Scope of Work ACA"] == "Solar Roof Mount") {
-			vQty = getAppSpecific("SOLAR - System Output ") * 1;
+			vQty = getAppSpecific("SOLAR - System Output") * 1;
 			updateFee("E-0006PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("E-0006IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
@@ -141,7 +141,7 @@ if (publicUser) {
 			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
 		}
 
-		if (AInfo["Scope of Work ACA"] == "HVAC Change Out") {
+		if (AInfo["Scope of Work ACA"] == "HVAC") {
 			vQty = getAppSpecific("MECHANICAL - Number of Systems") * 1;
 			updateFee("M-0001PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("M-0001IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
@@ -149,6 +149,76 @@ if (publicUser) {
 			feeInfo = getSdlAndAsitNameByFeeCode_Building("M-0001PC");
 			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName,"M-0001PC,M-0001IN");
 			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+		}
+
+		if (AInfo["Scope of Work ACA"] == "Siding") {
+			vQty = getAppSpecific("SIDING - Square Feet") * 1;
+			updateFee("R-0128PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+			updateFee("R-0128IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+			//adding associated row to corresponding ASI-T
+			feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0128IN");
+			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0128PC,R-0128IN");
+			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+		}
+
+		if (AInfo["Scope of Work ACA"] == "Reroof") {
+			vQty = getAppSpecific("REROOF - Number of Squares") * 1;
+			updateFee("R-0126PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+			updateFee("R-0126IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+			//adding associated row to corresponding ASI-T
+			feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0126IN");
+			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0126PC,R-0126IN");
+			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+		}
+
+		if (AInfo["Scope of Work ACA"] == "Water Heater") {
+			vQty = getAppSpecific("WATERHEATER - Number of Systems") * 1;
+			updateFee("P-0010PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
+			updateFee("P-0010IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
+			//adding associated row to corresponding ASI-T
+			feeInfo = getSdlAndAsitNameByFeeCode_Building("P-0010IN");
+			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "P-0010PC,P-0010IN");
+			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+		}
+
+		if (AInfo["Scope of Work ACA"] == "Window/Door Change Out") {
+			vQty = getAppSpecific("WINDOWCHANGE - Windows Being Replaced") * 1;
+
+			if (matches(getAppSpecific("WINDOWCHANGE - Size Changes"), "Y", "Yes")) {
+				updateFee("R-0136PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+				updateFee("R-0136IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+				//adding associated row to corresponding ASI-T
+				feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0136IN");
+				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0136PC,R-0136IN");
+				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			} else {
+				updateFee("R-0137PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+				updateFee("R-0137IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
+				//adding associated row to corresponding ASI-T
+				feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0137IN");
+				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0137PC,R-0137IN");
+				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			}
+		}
+
+		if (AInfo["Scope of Work ACA"] == "Electric Vehicle Charging Station (EVCS)") {
+			vQty = getAppSpecific("EVCS Units Qty") * 1;
+			updateFee("E-0022PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
+			updateFee("E-0022IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
+			//adding associated row to corresponding ASI-T
+			feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0022IN");
+			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "E-0022PC,E-0022IN");
+			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			
+			if (matches(getAppSpecific("EVCS Subpanel Being Installed"), "Y", "Yes")) {
+				vQty = 1;
+				updateFee("E-0001PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
+				updateFee("E-0001IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
+				//adding associated row to corresponding ASI-T
+				feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0001IN");
+				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "E-0001PC,E-0001IN");
+				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			}
 		}
 	}
 
