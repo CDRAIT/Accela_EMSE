@@ -203,7 +203,7 @@ if (!publicUser) {
 			emailCC = "";
 			if (!matches(tContact["email"], null, "", undefined) && !appMatch("Building/Residential/PV Solar/*")) {
 				notificationTemplate = "NEW_ONLINE_PERMIT_SUBMITTED";
-				sendNotification(emailSendFrom, emailTo, emailCC, notificationTemplate, params, report);
+				sendNotification(emailSendFrom, emailTo, emailCC, notificationTemplate, emailParameters, report);
 			}
 		}
 	}
