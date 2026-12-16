@@ -26,7 +26,7 @@ function addFees2Record4Building(varFeeStr, varFeePeriod, varFeeQty, varAutoInvo
 			landUse = varFee.substring(3);
 			logDebug("Processing Specific Plan fee: " + landUse);
 			if (AInfo["ParcelAttribute.SPECIAL_LAND_FEES_FLAGS"] != null) {
-				addedFees += addSpFeesTPS(landUse);
+				addedFees += addSpFeesTPS(landUse) + ",";
 			}
 		}
 		else {
@@ -37,22 +37,22 @@ function addFees2Record4Building(varFeeStr, varFeePeriod, varFeeQty, varAutoInvo
 				if (AInfo["ParcelAttribute.FIREFEE"] == "Placer County Fire Protection District") {
 					if (varFee == "FIRE-MITCM") {
 						updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-						addedFees += varFee;
+						addedFees += varFee + ",";
 					}
 					if (varFee == "9053") {
 						updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-						addedFees += varFee;
+						addedFees += varFee + ",";
 					}
 					if (varFee == "FIRE-MITRE") {
 						updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-						addedFees += varFee;
+						addedFees += varFee + ",";
 					}
 
 				}
 				if (AInfo["ParcelAttribute.FIRE_7A"] == "Defensible Space Inspection Required (Section 7A)") {
 					if (varFee == "9007") {
 						updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-						addedFees += varFee;
+						addedFees += varFee + ",";
 					}
 				}
 			}//End of "FIRE_PLANNER_FEES"
@@ -62,27 +62,27 @@ function addFees2Record4Building(varFeeStr, varFeePeriod, varFeeQty, varAutoInvo
 				if (AInfo["ParcelAttribute.CEMETARY"] == "Placer County Cemetery District") {
 					if (varFee.substring(3) == "074")
 						updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-					addedFees += varFee;
+					addedFees += varFee + ",";
 				}
 			}
 			if (varFeeSchedule == "AFFORDABLE HOUSING") {
 				if (AInfo["ParcelAttribute.SPECIFIC PLAN"] == "Morgan Knolls" && varFee == "TF-HSG MK") {
 					updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-					addedFees += varFee;
+					addedFees += varFee + ",";
 				}
 				if (AInfo["ParcelAttribute.SPECIFIC PLAN"] == "Bickford Ranch" && varFee == "TF-HSG BKF") {
 					updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-					addedFees += varFee;
+					addedFees += varFee + ",";
 				}
 				if (AInfo["ParcelAttribute.SPECIFIC PLAN"] == "artis Valley West Parcel SP" && varFee == "TF-HSG MVW") {
 					updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-					addedFees += varFee;
+					addedFees += varFee + ",";
 				}
 			}
 
 			if (matches(varFeeSchedule, "BLD_IMPROVEMENT", "BLD_MEP", "BLD_MISC", "ADMIN")) {
 				updateFee(varFee, varFeeSchedule, varFeePeriod, varFeeQty, varAutoInvoice);
-				addedFees += varFee;
+				addedFees += varFee + ",";
 
 			}
 		}//end of else

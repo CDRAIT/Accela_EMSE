@@ -90,10 +90,11 @@ if (trpaFlag.indexOf("Tahoe Regional") > -1) {
 
 /* Added setting in possession date for back office creation */
 if (!publicUser) {
+	//var wfProcess = getAppProcessCode(capId);
 	assignTask("Submittal Review", "PERMIT CENTER_UNASSIGNED");
 	editTaskDueDate("Submittal Review", dateAdd(null, 2, "Y"));
 	editTaskSpecific("Submittal Review", "Possession Start Date", dateAdd(null, 0, "Y"));
-	updateTask("Submittal Review", "Received", "Possession Start Date logged by system", "", wfProcess);
+	updateTask("Submittal Review", "Received", "Possession Start Date logged by system", "");
 }
 
 createRefContactsFromCapContactsAndLink(capId, null, null, false, true, comparePeopleGeneric);
