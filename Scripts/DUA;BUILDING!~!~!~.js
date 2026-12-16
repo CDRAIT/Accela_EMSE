@@ -227,7 +227,7 @@ if((publicUser || publicUserEDR == true) && capIDString.indexOf("TMP") == -1)
 						logDebug("Task with corrections: " + thisReview);
 					}
 				}
-				editTaskDueDate("Distribution",dateAdd(null,1,"Y"),"BLD_20230501_MAIN");
+				editTaskDueDate("Distribution",dateAdd(null,1,"Y"),"BLD_20231116_REV");
 				updateAppStatus("Resubmittal Received","Document uploaded following a Corrections Required/Responses Received status. Updated by script");
 				editTaskSpecific("Distribution","Possession Start Date",dateAdd(null,0,"Y"));	
 				if(recFromTriage)
