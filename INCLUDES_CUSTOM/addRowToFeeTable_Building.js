@@ -9,11 +9,15 @@
  * @returns {void}  does not return any value, simply adds a new row to the specified ASI-T table - see addASITable function for details
  */
 function addRowToFeeTable_Building(vTableName, vDesc, vQty, vNotes) {
-	var tempTable = new Array();
+	if(!vTableName || !vDesc || !vQty || !vNotes) {
+		logDebug("Missing required parameters for addRowToFeeTable_Building()");
+		return;
+	}
+	var tempTableRow = new Array();
 	var newRow = {};
 	newRow["Work Performed/Occupancy Group"] = vDesc;
 	newRow["Qty"] = vQty.toString();
 	newRow["Notes"] = vNotes;
-	tempTable.push(newRow);
-	addASITable(vTableName, tempTable);
+	tempTableRow.push(newRow);
+	addASITable(vTableName, tempTableRow);
 }
