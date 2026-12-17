@@ -117,8 +117,7 @@
 |                        - getFeeCodeScheduleBuilding()
 |                        - addFees2Record4Building()
 |                        - addRowToFeeTable_Building()
-|                        - getSdlAndAsitNameByFeeCode_Building()
-|                        - lookup_Reverse()
+|                        - getFeeCodeInfo4Building()
 |                        - updateFeesFromAsit_Building()
 |   12/14/2026 Abe  >> added addRowtoFeeTable_Building() for adding rows to fee ASI-T in Building module
 |   12/14/2026 Abe  >> added keepHighestFeesRemoveOthers() for planning module - keeps only the highest fee from a schedule

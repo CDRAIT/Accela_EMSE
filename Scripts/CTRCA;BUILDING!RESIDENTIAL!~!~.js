@@ -111,23 +111,21 @@ if (publicUser) {
 		// Add limited fees here
 		var feeInfo = null;
 		var workPerformedDesc = "";
-
+//return ({ "stdChoiceName": stdChoiceName, "rowDesc": rowDesc, "asitName": asitName });
 		if (AInfo["Scope of Work"] == "Electrical Service") {
 			if (getAppSpecific("ELECTRICAL- Panel Amperage") == "400 Amps or Less") {
 				updateFee("E-0001PC", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				updateFee("E-0001IN", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
-				feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0001PC");
-				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName,"E-0001PC,E-0001IN");
-				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, 1, "Added by Script on submittal");
+				feeInfo = getFeeCodeInfo4Building("E-0001PC");				
+				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 			}
 			if (getAppSpecific("ELECTRICAL- Panel Amperage") == "401 Amps or Greater") {
 				updateFee("E-0002PC", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				updateFee("E-0002IN", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
-				feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0002PC");
-				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName,"E-0002PC,E-0002IN");
-				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, 1, "Added by Script on submittal");
+				feeInfo = getFeeCodeInfo4Building("E-0002PC");				
+				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 			}
 		}
 
@@ -136,9 +134,8 @@ if (publicUser) {
 			updateFee("E-0006PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("E-0006IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0006PC");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName,"E-0006PC,E-0006IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("E-0006PC");			
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "HVAC") {
@@ -146,9 +143,8 @@ if (publicUser) {
 			updateFee("M-0001PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("M-0001IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("M-0001PC");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName,"M-0001PC,M-0001IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("M-0001PC");			
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Siding") {
@@ -156,9 +152,8 @@ if (publicUser) {
 			updateFee("R-0128PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("R-0128IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0128IN");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0128PC,R-0128IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("R-0128IN");			
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Reroof") {
@@ -166,9 +161,8 @@ if (publicUser) {
 			updateFee("R-0126PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("R-0126IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0126IN");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0126PC,R-0126IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("R-0126IN");			
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Water Heater") {
@@ -176,9 +170,8 @@ if (publicUser) {
 			updateFee("P-0010PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("P-0010IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("P-0010IN");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "P-0010PC,P-0010IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("P-0010IN");			
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Window/Door Change Out") {
@@ -188,16 +181,14 @@ if (publicUser) {
 				updateFee("R-0136PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 				updateFee("R-0136IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
-				feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0136IN");
-				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0136PC,R-0136IN");
-				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+				feeInfo = getFeeCodeInfo4Building("R-0136IN");				
+				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 			} else {
 				updateFee("R-0137PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 				updateFee("R-0137IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
-				feeInfo = getSdlAndAsitNameByFeeCode_Building("R-0137IN");
-				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "R-0137PC,R-0137IN");
-				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+				feeInfo = getFeeCodeInfo4Building("R-0137IN");
+				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 			}
 		}
 
@@ -206,18 +197,16 @@ if (publicUser) {
 			updateFee("E-0022PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("E-0022IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0022IN");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "E-0022PC,E-0022IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("E-0022IN");			
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 			
 			if (matches(getAppSpecific("EVCS Subpanel Being Installed"), "Y", "Yes")) {
 				vQty = 1;
 				updateFee("E-0001PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 				updateFee("E-0001IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
-				feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0001IN");
-				workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "E-0001PC,E-0001IN");
-				addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
+				feeInfo = getFeeCodeInfo4Building("E-0001IN");				
+				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 			}
 		}
 	}
@@ -227,25 +216,22 @@ if (publicUser) {
 			updateFee("E-0001PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			updateFee("E-0001IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0001PC");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName, "E-0001PC,E-0001IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, 1, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("E-0001PC");
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 		}
 		if (AInfo["Project Type"] == "PV Solar and Storage" || AInfo["Project Type"] == "Standalone Storage") {
 			updateFee("E-0012PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			updateFee("E-0012IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0012PC");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName,"E-0012PC,E-0012IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, 1, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("E-0012PC");			
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 		}
 		if (!matches(AInfo["Project Type"], "Standalone Storage")) {
 			updateFee("E-0006PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			updateFee("E-0006IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
-			feeInfo = getSdlAndAsitNameByFeeCode_Building("E-0006PC");
-			workPerformedDesc = lookup_Reverse(feeInfo.stdChoiceName,"E-0006PC,E-0006IN");
-			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, 1, "Added by Script on submittal");
+			feeInfo = getFeeCodeInfo4Building("E-0006PC");
+			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 		}
 
 	}
