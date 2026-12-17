@@ -85,9 +85,7 @@ logDebug("Fee lookup table is " + varLookupTable);
 if (publicUser) {
 	logDebug("Adding Residential fees for public users... ");
 
-	var feeStr = lookup(varLookupTable, AInfo["Scope of Work"]);
-	if (doLimited)
-		feeStr = lookup(varLookupTable, AInfo["Scope of Work"]);
+	var feeStr = lookup(varLookupTable, AInfo["Scope of Work"]);	
 
 	if (!isEmpty(feeStr)) {
 		addedFees = addFees2Record4Building(feeStr, feePeriod, feeQty, varAutoInvoiceFees);
@@ -109,9 +107,9 @@ if (publicUser) {
 
 	if (doLimited) {
 		// Add limited fees here
-		var feeInfo = null;
-		var workPerformedDesc = "";
-//return ({ "stdChoiceName": stdChoiceName, "rowDesc": rowDesc, "asitName": asitName });
+		logDebug("Adding fees for residential limited...");
+		var feeInfo = null;	
+
 		if (AInfo["Scope of Work"] == "Electrical Service") {
 			if (getAppSpecific("ELECTRICAL- Panel Amperage") == "400 Amps or Less") {
 				updateFee("E-0001PC", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);

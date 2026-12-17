@@ -66,7 +66,8 @@ function getFeeCodeInfo4Building(vFeeCode) {
 				rowDesc = bizDomainArr.get(j).getBizdomainValue(); //desc
 
 				var vStr = asitHMap.get(bizDomainArr.get(j).getBizdomain()) + "";
-				asitName = vStr.replace(/[^a-zA-Z]/g, '');
+				//asitName = vStr.replace(/[^a-zA-Z]/g, '');
+				asitName = vStr;
 				feeFound = true;
 				break; // exit the inner loop once the fee is found
 			}
