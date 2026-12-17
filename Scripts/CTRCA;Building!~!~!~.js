@@ -26,6 +26,7 @@
 |         : Abe   12/07/2026 updated Limited WorkDesc regarding Asi fields changes (Fee Study)
 |         : Abe   12/07/2026 added $5M valuation condition/flag
 |         : Abe   12/07/2026 added 0901 & 0902 fee updates for Full Review or Master records
+|         : Abe   12/16/2026 commented out adding 0901 & 0902 fees
 |
 /======================================================================================================*/
 //NOTE: DIDN"T FIND ANY FEE LOGIC HERE. 
@@ -86,7 +87,7 @@ if (publicUser)
 var varUpdateWorkDesc = false;
 
 if (publicUser) {
-	if (AInfo['Scope of Work ACA'] == "Solar Roof Mount") {
+	if (AInfo['Scope of Work'] == "Solar Roof Mount") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "INSTALL LOCATION: " + AInfo['SOLAR - Install Location'] + "\n\n" +
 			"CURRENT MAIN AMPERAGE: " + AInfo['SOLAR - Current Panel Amperage'] + "\n\n" + "PANEL CHANGEOUT: " + AInfo['SOLAR - Panel Changeout'] + "\n\n"
@@ -96,23 +97,23 @@ if (publicUser) {
 			+ AInfo['SOLAR - Trenching or Grading Desc'];
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Electrical Service") {
+	if (AInfo['Scope of Work'] == "Electrical Service") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "PANEL AMPERAGE: " + AInfo['ELECTRICAL- Panel Amperage'] + "\n\n"
 			+ "SERVICE LOCATION CHANGE? " + AInfo['ELECTRICAL- Service Location Change'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "HVAC Change Out") {
+	if (AInfo['Scope of Work'] == "HVAC Change Out") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF SYSTEMS: " + AInfo['MECHANICAL - Number of Systems'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Gas Meter Change Out") {
+	if (AInfo['Scope of Work'] == "Gas Meter Change Out") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "SERVICE LOCATION CHANGE? " + AInfo['PLUMBING - Work Location'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Water Heater") {
+	if (AInfo['Scope of Work'] == "Water Heater") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "HEAT SOURCE: " + AInfo['WATERHEATER - Heat Source'] + "\n\n"
 			+ "REPLACEMENT / ADDITIONAL: " + AInfo['WATERHEATER - Replacement or Additional'] + "\n\n" + "TYPE: " + AInfo['WATERHEATER - Type'] + "\n\n"
@@ -120,7 +121,7 @@ if (publicUser) {
 			+ "NUMBER OF SQUARES: " + AInfo['WATERHEATER - Number of Squares'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Reroof") {
+	if (AInfo['Scope of Work'] == "Reroof") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "STRUCTURE: " + AInfo['REROOF - Structure Being Reroofed'] + "\n\n"
 			+ "MATERIAL / ASSEMBLY: " + AInfo['REROOF - Material or Assembly'] + "\n\n" + "CURRENT ROOF: " + AInfo['REROOF - Current Roof Covering'] + "\n\n"
@@ -128,19 +129,19 @@ if (publicUser) {
 			+ "NUMBER OF SQUARES: " + AInfo['REROOF - Number of Squares'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Window/Door Change Out") {
+	if (AInfo['Scope of Work'] == "Window/Door Change Out") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF WINDOWS/DOORS REPLACED: " + AInfo['WINDOWCHANGE - Windows Being Replaced'] + "\n\n"
 			+ "CHANGES IN WINDOW/DOOR HEADER SIZE? " + AInfo['WINDOWCHANGE - Size Changes'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Electric Vehicle Charging Station (EVCS)") {
+	if (AInfo['Scope of Work'] == "Electric Vehicle Charging Station (EVCS)") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF EVCS UNITS: " + AInfo['EVCS Units Qty'] + "\n\n"
 			+ "SUBPANEL BEING INSTALLED? " + AInfo['EVCS Subpanel Being Installed'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work ACA'] == "Siding") {
+	if (AInfo['Scope of Work'] == "Siding") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "SIDING SQUARE FEET: " + AInfo['SIDING - Square Feet'] + "\n\n";
 
@@ -218,14 +219,14 @@ if (publicUser && calcValue >= 5000000) {
 	addStdCondition("Building - Notification", "Project Valuation Exceeds $5M", "", "");
 }
 
-
+/* 0790 is the only fee
 if (publicUser) {
 	if (matches(appTypeArray[2], "Full Review","Master") && appTypeArray[3] != "Revision") { 
 		updateFee("0901", "ADMIN", "FINAL", 1, "N");
 		updateFee("0902", "ADMIN", "FINAL", 1, "N");
 	}
 }
-
+ */
 
 sendResult = aa.sendMail("noreply@placer.ca.gov", "tdunn@truepointsolutions.com", "", "Test: PLACERCO CTRCA Builing for wf process is" + wfProcess, debug);
 

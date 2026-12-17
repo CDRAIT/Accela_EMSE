@@ -36,7 +36,7 @@
 |         : Abe   12/07/2026 Added $5M valuation condition/flag
 |         : Abe   12/07/2026 added 0901 & 0902 if Full Review or Master
 |         : Abe   12/08/2026 Removed adding TECH-FEE from PV SOLAR applications
-|
+|         : Abe   12/16/2026 commented out adding 0901 & 0902 fees
 /=============================================================================================*/
 if (matches(currentUserID, "MHELVICK", "JMCKENZI", "EAFTAHI")) { showDebug = 1; }
 
@@ -298,13 +298,14 @@ if (!matches(appTypeArray[1], "Deferred Submittal", "Inspection", "Revision") &&
 	addFee("TECH-FEE", "ADMIN", "FINAL", 1, "N");
 }
 
+/* 0790 is the only fee
 if (!publicUser) {
 	if (matches(appTypeArray[2], "Full Review","Master") && appTypeArray[3] != "Revision") { 
 		updateFee("0901", "ADMIN", "FINAL", 1, "N");
 		updateFee("0902", "ADMIN", "FINAL", 1, "N");
 	}
 }
-
+*/
 
 //#endregion FEE CALCULATIONS
 

@@ -71,7 +71,7 @@ if (appTypeArray[2] == "Master") {
 	varLookupTable = "SDL: BLD MASTER PC SoW";
 }
 if (appTypeArray[2] == "Limited") {
-	varLookupTable = "OTC Scope of Work ACA"; // ACA is separated from AA //TODO: update the expression connected to this
+	varLookupTable = "SDL: BLD RES LMTD SoW"; // ACA is separated from AA //TODO: update the expression connected to this
 	varAutoInvoiceFees = "Y";
 	doLimited = true;
 }
@@ -87,7 +87,7 @@ if (publicUser) {
 
 	var feeStr = lookup(varLookupTable, AInfo["Scope of Work"]);
 	if (doLimited)
-		feeStr = lookup(varLookupTable, AInfo["Scope of Work ACA"]);
+		feeStr = lookup(varLookupTable, AInfo["Scope of Work"]);
 
 	if (!isEmpty(feeStr)) {
 		addedFees = addFees2Record4Building(feeStr, feePeriod, feeQty, varAutoInvoiceFees);
@@ -112,7 +112,7 @@ if (publicUser) {
 		var feeInfo = null;
 		var workPerformedDesc = "";
 
-		if (AInfo["Scope of Work ACA"] == "Electrical Service") {
+		if (AInfo["Scope of Work"] == "Electrical Service") {
 			if (getAppSpecific("ELECTRICAL- Panel Amperage") == "400 Amps or Less") {
 				updateFee("E-0001PC", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				updateFee("E-0001IN", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
@@ -131,7 +131,7 @@ if (publicUser) {
 			}
 		}
 
-		if (AInfo["Scope of Work ACA"] == "Solar Roof Mount") {
+		if (AInfo["Scope of Work"] == "Solar Roof Mount") {
 			vQty = getAppSpecific("SOLAR - System Output") * 1;
 			updateFee("E-0006PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("E-0006IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
@@ -141,7 +141,7 @@ if (publicUser) {
 			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
 		}
 
-		if (AInfo["Scope of Work ACA"] == "HVAC") {
+		if (AInfo["Scope of Work"] == "HVAC") {
 			vQty = getAppSpecific("MECHANICAL - Number of Systems") * 1;
 			updateFee("M-0001PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("M-0001IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
@@ -151,7 +151,7 @@ if (publicUser) {
 			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
 		}
 
-		if (AInfo["Scope of Work ACA"] == "Siding") {
+		if (AInfo["Scope of Work"] == "Siding") {
 			vQty = getAppSpecific("SIDING - Square Feet") * 1;
 			updateFee("R-0128PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("R-0128IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
@@ -161,7 +161,7 @@ if (publicUser) {
 			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
 		}
 
-		if (AInfo["Scope of Work ACA"] == "Reroof") {
+		if (AInfo["Scope of Work"] == "Reroof") {
 			vQty = getAppSpecific("REROOF - Number of Squares") * 1;
 			updateFee("R-0126PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("R-0126IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
@@ -171,7 +171,7 @@ if (publicUser) {
 			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
 		}
 
-		if (AInfo["Scope of Work ACA"] == "Water Heater") {
+		if (AInfo["Scope of Work"] == "Water Heater") {
 			vQty = getAppSpecific("WATERHEATER - Number of Systems") * 1;
 			updateFee("P-0010PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("P-0010IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
@@ -181,10 +181,10 @@ if (publicUser) {
 			addRowToFeeTable_Building(feeInfo.asiTableName, workPerformedDesc, vQty, "Added by Script on submittal");
 		}
 
-		if (AInfo["Scope of Work ACA"] == "Window/Door Change Out") {
+		if (AInfo["Scope of Work"] == "Window/Door Change Out") {
 			vQty = getAppSpecific("WINDOWCHANGE - Windows Being Replaced") * 1;
 
-			if (matches(getAppSpecific("WINDOWCHANGE - Size Changes"), "Y", "Yes")) {
+			if (matches(getAppSpecific("WINDOWCHANGE - Size Changes"), "Y", "Yes")) { //FIXME: After talking to Mark
 				updateFee("R-0136PC", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 				updateFee("R-0136IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
@@ -201,7 +201,7 @@ if (publicUser) {
 			}
 		}
 
-		if (AInfo["Scope of Work ACA"] == "Electric Vehicle Charging Station (EVCS)") {
+		if (AInfo["Scope of Work"] == "Electric Vehicle Charging Station (EVCS)") {
 			vQty = getAppSpecific("EVCS Units Qty") * 1;
 			updateFee("E-0022PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("E-0022IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
