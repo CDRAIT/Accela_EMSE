@@ -295,7 +295,7 @@ if (AInfo['ParcelAttribute.DC'] != null && matches(appTypeArray[2], "Full Review
 
 logDebug("Adding TECH-FEE to the record ...");
 if (!matches(appTypeArray[1], "Deferred Submittal", "Inspection", "Revision") && appTypeArray[3].indexOf("Revision") == -1 && appTypeArray[2] != "PV Solar")  {
-	addFee("TECH-FEE", "ADMIN", "FINAL", 1, "N");
+	updateFee("TECH-FEE", "ADMIN", "FINAL", 1, "N");
 }
 
 /* 0790 is the only fee

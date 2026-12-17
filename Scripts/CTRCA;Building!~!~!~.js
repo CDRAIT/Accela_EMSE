@@ -219,14 +219,11 @@ if (publicUser && calcValue >= 5000000) {
 	addStdCondition("Building - Notification", "Project Valuation Exceeds $5M", "", "");
 }
 
-/* 0790 is the only fee
+
 if (publicUser) {
-	if (matches(appTypeArray[2], "Full Review","Master") && appTypeArray[3] != "Revision") { 
-		updateFee("0901", "ADMIN", "FINAL", 1, "N");
-		updateFee("0902", "ADMIN", "FINAL", 1, "N");
-	}
+	updateFee("TECH-FEE", "ADMIN", "FINAL", 1, "N");
 }
- */
+ 
 
 sendResult = aa.sendMail("noreply@placer.ca.gov", "tdunn@truepointsolutions.com", "", "Test: PLACERCO CTRCA Builing for wf process is" + wfProcess, debug);
 
