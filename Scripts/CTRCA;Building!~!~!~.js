@@ -147,6 +147,22 @@ if (publicUser) {
 
 	}
 
+	if (AInfo['Scope of Work'] == "Generator") {
+		varUpdateWorkDesc = true;
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "NUMBER OF GENERATORS BEING INSTALLED: " + AInfo['GENERATOR - Number of Generators'] + "\n\n";
+	}
+
+	if (AInfo['Scope of Work'] == "Solar Ground Mount") { //FIXME: TBD based on the new ASI field naming convention for Solar Ground Mount
+		varUpdateWorkDesc = true;
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "INSTALL LOCATION: " + AInfo['SOLAR GROUND- Install Location'] + "\n\n" +
+			"CURRENT MAIN AMPERAGE: " + AInfo['SOLAR GROUND- Current Panel Amperage'] + "\n\n" + "PANEL CHANGEOUT: " + AInfo['SOLAR - Panel Changeout'] + "\n\n"
+			+ "PROPOSED AMPERAGE: " + AInfo['SOLAR - Proposed Panel Amperage'] + "\n\n" + "INVERTER TYPE/SIZE: " + AInfo['SOLAR - Inverter Type Size'] + "\n\n"
+			+ "NUMBER OF PANELS/TYPE: " + AInfo['SOLAR - Panel Number and Type'] + "\n\n" + "MOUNTING SYSTEM: " + AInfo['SOLAR - Mounting System'] + "\n\n"
+			+ "SYSTEM OUTPUT (kW DC): " + AInfo['SOLAR - System Output'] + "\n\n" + "TRENCHING / GRADING: " + AInfo['SOLAR - Trenching or Grading'] + " "
+			+ AInfo['SOLAR - Trenching or Grading Desc'];
+	}
+
+
 
 
 	if (varUpdateWorkDesc) {
@@ -217,13 +233,7 @@ if (publicUser) {
 if (publicUser && calcValue >= 5000000) {
 	logDebug("Adding Standard Condition: Project valuation exceeds $5M ...");
 	addStdCondition("Building - Notification", "Project Valuation Exceeds $5M", "", "");
-}
-
-
-if (publicUser) {
-	updateFee("TECH-FEE", "ADMIN", "FINAL", 1, "N");
-}
- 
+} 
 
 sendResult = aa.sendMail("noreply@placer.ca.gov", "tdunn@truepointsolutions.com", "", "Test: PLACERCO CTRCA Builing for wf process is" + wfProcess, debug);
 

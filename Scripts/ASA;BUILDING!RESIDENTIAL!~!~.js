@@ -124,7 +124,8 @@ if(!publicUser){
     //REVIEW: ADDING BLD IMPACT FEES (followings)
 	//TODO: 0754(Park Fee-Secondary/Multi/Mobile) was also in the fees - I didnt find it in the new fee schedules
 	//TODO: 0751, 0752, 0754, 0750, 0756: these codes were added based on old Scopes - discuss for new scopes 
-
+	//NOTE: Commented since these fees are not in the new fee schedules
+/* 
 	if (matches(appTypeArray[3], "Residential>3000", "Other")) {
 		if (matches(getAppSpecific("ADU Required"), "Yes") && getAppSpecific("ADU SqFt") > 750) {
 			feeQty = ((getAppSpecific("ADU SqFt") * 1) / (getAppSpecific("Primary Residence sqft") * 1).toFixed(4));
@@ -138,13 +139,8 @@ if(!publicUser){
 		updateFee("0750", "BLD_IMPACT_FEES", "FINAL", feeQty, "N");		
 		updateFee("0756", "BLD_IMPACT_FEES", "FINAL", feeQty, "N");
 	}
+ */
 
-	//Update fee QTY for "Mechanical" on Limited - IT Req# 2493
-	if(AInfo["Scope of Work"] == "Mechanical" && AInfo["MECHANICAL - Number of Systems"] > 1) {
-		//M-0001PC,M-0001IN
-		updateFee("M-0001PC", "BLD_MEP", "FINAL", (AInfo["MECHANICAL - Number of Systems"] *1) , "N");
-		updateFee("M-0001IN", "BLD_MEP", "FINAL", (AInfo["MECHANICAL - Number of Systems"] *1) , "N");
-	}
 
 
     //NOTE: take Solar App fees to CTRCA:BLD!RES
