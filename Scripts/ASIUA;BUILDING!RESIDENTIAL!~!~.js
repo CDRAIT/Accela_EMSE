@@ -31,7 +31,7 @@
 |         : TDunn 11/17/2025 added test for SVC_AGENT user to halt executing ASIUA actions
 |         : Abe   12/07/2026 Added $5M Project Valuation condition
 |         : Abe   12/05/2026 added Fee Study logic
-|
+|         : Abe   12/18/2026 Commented the IMPACT FEE Section since it's not in the fee study - perhaps be added back later if needed.
 /==========================================================================================================*/
 if (matches(currentUserID, "EAFTAHI")) {
 	showDebug = 1;
@@ -70,10 +70,8 @@ if (currentUserID != "SVC_AGENT" && !publicUser) {
 	updateFeesFromAsit_Building();
 
 	//REVIEW: IMPACT FEES
-	//TODO: Review and fix following impact fees: 0750, 0751,0752, 0753, 0756, 0757, 0759
-	// 
-	//
-
+	// Abe 12/18/2026 Commented Impact Fees
+	/* 
 	if (matches(appTypeArray[3], "Residential>3000", "Other")) {
 		if (matches(getAppSpecific("ADU Required"), "Yes") && getAppSpecific("ADU SqFt") > 750) {
 			feeQty = ((getAppSpecific("ADU SqFt") * 1) / (getAppSpecific("Primary Residence sqft") * 1).toFixed(4));
@@ -86,7 +84,8 @@ if (currentUserID != "SVC_AGENT" && !publicUser) {
 		}
 		updateFee("0750", "BLD_IMPACT_FEES", "FINAL", feeQty, "N");
 		updateFee("0756", "BLD_IMPACT_FEES", "FINAL", feeQty, "N");
-	}
+	} */
+
 }
 //#endregion FEE CALCULATIONS
 

@@ -22,7 +22,7 @@ if(currentUserID == "EAFTAHI") {
 
 // Initilize variables and lookups
 
-logDebug("Inside Building Commercial ...");
+logDebug("Inside ASIUA Building Commercial ...");
 
 var varAutoInvoiceFees = "N";
 var feeQty = 1;
