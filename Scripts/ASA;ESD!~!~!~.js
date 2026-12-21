@@ -49,7 +49,7 @@ logDebug("Running ASA:ESD ...");
 */
 
 //#region =================================================
-//        VARIABLES INITIALIZATION ----
+//        ASI UPDATES ----
 //#region =================================================
 
 
@@ -69,6 +69,15 @@ if (AInfo["ParcelAttribute.BLDRESPONSE"] == "Tahoe") {
 else if (AInfo["ParcelAttribute.BLDRESPONSE"] == "Auburn") {
 	editAppSpecific("Project Office", "Auburn");
 	vProjectOffice = "Auburn";
+}
+
+if (appTypeArray[1] == "Grading Permit") {
+	//Abe 10/23/2026: added assignCap from ASA:ESD stdChoice
+	if (matches(vProjectOffice, "Auburn", ""))
+		assignCap("JPEACOCK");
+
+	if (matches(vProjectOffice, "Tahoe"))
+		assignCap("FSTAMM");
 }
 
 //added from ASA;ESD!~!~!~ stdChoice
@@ -112,29 +121,22 @@ if (!publicUser) {
 
 	//auto-add GP's defualt fees per Type
 	if (appTypeArray[1] == "Grading Permit") {
-		var varGradingType = getAppSpecific("Grading Permit Type");
+		var varGradingType = getAppSpecific("GP Type");
 		if (varGradingType == "Standard") addFee("EGP", "ESD", "FINAL", 1, varAutoInvoiceFees);
 		if (varGradingType == "Engineered") addFee("EGPENGPLANS", "ESD", "FINAL", 1, varAutoInvoiceFees);
 		if (varGradingType == "Pond") addFee("EGPPOND", "ESD", "FINAL", 1, varAutoInvoiceFees);
 
 		logDebug("Adding PL-EXV from PLN schdl ...");
 		updateFee("PL-EXV", "PLN", "FINAL", 1, varAutoInvoiceFees);
-
-		//Abe 10/23/2026: added assignCap from ASA:ESD stdChoice
-		if (matches(vProjectOffice, "Auburn", ""))
-			assignCap("JPEACOCK");
-
-		if (matches(vProjectOffice, "Tahoe"))
-			assignCap("FSTAMM");
 	}
 
 	if (appTypeArray[1] == "Record of Survey") {
-		logDebug("Adding/updating EROS fee ...");
+		logDebug("Adding EROS fee ...");
 		updateFee("EROS", "ESD", "FINAL", 1, varAutoInvoiceFees);
 	}
 
 	if (appTypeArray[1] == "Parcel Map") {
-		logDebug("Adding/updating EPARCELMAP fee ...");
+		logDebug("Adding EPARCELMAP fee ...");
 		updateFee("EPARCELMAP", "ESD", "FINAL", 1, varAutoInvoiceFees);
 
 		//Abe 10/23/2026: added from ASA:ESD/Parcel Map
@@ -142,7 +144,7 @@ if (!publicUser) {
 	}
 
 	if (appTypeArray[1] == "Final Subdivision Map") {
-		logDebug("Adding/updating EFINALMAP fee ...");
+		logDebug("Adding EFINALMAP fee ...");
 		updateFee("EFINALMAP", "ESD", "FINAL", 1, varAutoInvoiceFees);
 	}
 
@@ -153,25 +155,25 @@ if (!publicUser) {
 			updateShortNotes(varImpPlanType);
 		}
 
-		logDebug("ESD Improvement Plan: adding/updating following fees ...");
-		logDebug("Adding/updating EWINTERIZ fee ...");
+		logDebug("ESD Improvement Plan: Adding following fees ...");
+		logDebug("EWINTERIZ fee ...");
 		updateFee("EWINTERIZ", "ESD", "FINAL", 1, varAutoInvoiceFees);
-		logDebug("Adding/updating EPLNCHK fee ...");
+
+		logDebug("EPLNCHK fee ...");
 		updateFee("EPLNCHK", "ESD", "FINAL", 1, varAutoInvoiceFees);
-		logDebug("Adding/updating EINSPECT fee ...");
+
+		logDebug("EINSPECT fee ...");
 		updateFee("EINSPECT", "ESD", "FINAL", 1, varAutoInvoiceFees);
-
-
 	}
 
 	
 	//ESD TECH-FEE Exemptions, as of 11/20/2026: ESECURITY, EWINTERIZ	
 	logDebug("Adding TECH-FEE ...");
 	if (matches(appTypeArray[1], "Final Subdivision Map", "Grading Permit", "Improvement Plan Revision", "Parcel Map", "Record of Survey")) {
-		addFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
+		updateFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
 	}
 	if (appTypeArray[1] == "Improvement Plan" && matches(AInfo["Improvement Plan Type"], "Utility", "BFAT")) {
-		addFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
+		updateFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
 	}
 }
 //#endregion FEE CALCULATIONS

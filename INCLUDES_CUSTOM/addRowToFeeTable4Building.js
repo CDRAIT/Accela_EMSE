@@ -8,9 +8,9 @@
  * @param {String} vNotes - "Notes" column in the ASI-T table
  * @returns {void}  does not return any value, simply adds a new row to the specified ASI-T table - see addASITable function for details
  */
-function addRowToFeeTable_Building(vTableName, vDesc, vQty, vNotes) {
+function addRowToFeeTable4Building(vTableName, vDesc, vQty, vNotes) {
 	if(!vTableName || !vDesc || !vQty || !vNotes) {
-		logDebug("Missing required parameters for addRowToFeeTable_Building()");
+		logDebug("Missing required parameters for addRowToFeeTable4Building()");
 		return;
 	}
 	var tempTableRow = new Array();

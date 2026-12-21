@@ -82,7 +82,7 @@ following functions sent to INCLUDES_CUSTOM to reuse
 |                        - getFeeScheduleItems()
 |                        - getFeeCodeScheduleBuilding()
 |                        - addFees2Record4Building()
-|                        - addRowToFeeTable_Building()
+|                        - addRowToFeeTable4Building()
 |                        - getSdlAndAsitNameByFeeCode_Building()
 |                        - lookup_Reverse()
 |                        - updateFeesFromAsit_Building()

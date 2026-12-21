@@ -18,7 +18,7 @@
 |         : Abe    12/03/2026 Added Fee Study
 |         : Abe    12/03/2026 Removed IT Request# 1865 & 1998 - logic for "BLD_20181201_MAIN"
 |                             See Old version of CTRCA!Building!Residential!Full Review!~ script for details
-|
+|         :Abe     12/18/2026 updated Solar App fee calculation
 /==========================================================================================================*/
 // Before Fee Study Stuation:
 //NOTE: There is no Fee Calc in the CTRCA;BLD!Res!Pv Solar!~
@@ -128,24 +128,36 @@ if (publicUser) {
 				updateFee("E-0001IN", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
 				feeInfo = getFeeCodeInfo4Building("E-0001PC");
-				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
+				addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 			}
 			if (getAppSpecific("ELECTRICAL- Panel Amperage") == "401 Amps or Greater") {
 				updateFee("E-0002PC", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				updateFee("E-0002IN", "BLD_MEP", feePeriod, 1, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
 				feeInfo = getFeeCodeInfo4Building("E-0002PC");
-				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
+				addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 			}
 		}
 
-		if (AInfo["Scope of Work"] == "Solar Roof Mount") {
+		if (AInfo["Scope of Work"] == "Solar Roof Mount") { //FIXME: replicate logic for Ground Mount
 			vQty = getAppSpecific("SOLAR - System Output") * 1;
 			updateFee("E-0006PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("E-0006IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("E-0006PC");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+
+			if(isESS){ //FIXME: if ESS included it must be # times Fees
+			vQty = getAppSpecific("Number of ESS") * 1;
+			updateFee("E-0012PC", "BLD_MEP", "FINAL", vQty, varAutoInvoiceFees);
+			updateFee("E-0012IN", "BLD_MEP", "FINAL", vQty, varAutoInvoiceFees);}
+
+			if(mainPanelC/O){ //FIXME: if main panel change out, check proposed main panel amperage
+				// if Proposed main panel Amp > 400 amps add E-0002PC/IN
+				// if Proposed main panel Amp <= 400 amps add E-0001PC/IN
+			}
+
+
 		}
 
 		if (AInfo["Scope of Work"] == "HVAC") {
@@ -154,7 +166,7 @@ if (publicUser) {
 			updateFee("M-0001IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("M-0001PC");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Siding") {
@@ -163,7 +175,7 @@ if (publicUser) {
 			updateFee("R-0128IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("R-0128IN");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Reroof") {
@@ -172,7 +184,7 @@ if (publicUser) {
 			updateFee("R-0126IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("R-0126IN");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Water Heater") {
@@ -181,7 +193,7 @@ if (publicUser) {
 			updateFee("P-0010IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("P-0010IN");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Window/Door Change Out") {
@@ -190,7 +202,7 @@ if (publicUser) {
 			updateFee("R-0137IN", "BLD_MISC", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("R-0137IN");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (AInfo["Scope of Work"] == "Electric Vehicle Charging Station (EVCS)") {
@@ -199,7 +211,7 @@ if (publicUser) {
 			updateFee("E-0022IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("E-0022IN");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 
 			if (matches(getAppSpecific("EVCS Subpanel Being Installed"), "Y", "Yes")) {
 				vQty = 1;
@@ -207,17 +219,17 @@ if (publicUser) {
 				updateFee("E-0001IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 				//adding associated row to corresponding ASI-T
 				feeInfo = getFeeCodeInfo4Building("E-0001IN");
-				addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+				addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 			}
 		}
 
 		if (AInfo["Scope of Work"] == "Generator") {
-			vQty = getAppSpecific("GENERATOR - Number of Generators") * 1;   //TODO: Confirm it with Mark
+			vQty = getAppSpecific("GENERATOR - Number of Generators") * 1;   
 			updateFee("E-0010PC", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			updateFee("E-0010IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("E-0010IN");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 
 		if (matches(AInfo["Scope of Work"] == "Solar Ground Mount")) {
@@ -226,31 +238,41 @@ if (publicUser) {
 			updateFee("E-0007IN", "BLD_MEP", feePeriod, vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("E-0007PC");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 	}
 
 	if (doSolarApp) {
 		if (matches(AInfo["Panel Upgrade"], "Y", "Yes")) {
-			updateFee("E-0001PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
-			updateFee("E-0001IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
-			//adding associated row to corresponding ASI-T
-			feeInfo = getFeeCodeInfo4Building("E-0001PC");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
+			if (getAppSpecific("Main Panel Amperage") <= 400) {
+				updateFee("E-0001PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
+				updateFee("E-0001IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
+				//adding associated row to corresponding ASI-T
+				feeInfo = getFeeCodeInfo4Building("E-0001PC");
+				addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
+			}
+			if (getAppSpecific("Main Panel Amperage") > 400) {
+				updateFee("E-0002PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
+				updateFee("E-0002IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
+				//adding associated row to corresponding ASI-T
+				feeInfo = getFeeCodeInfo4Building("E-0002PC");
+				addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
+			}
 		}
 		if (AInfo["Project Type"] == "PV Solar and Storage" || AInfo["Project Type"] == "Standalone Storage") {
-			updateFee("E-0012PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
-			updateFee("E-0012IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
+			vQty = getAppSpecific("Number of ESS") * 1;
+			updateFee("E-0012PC", "BLD_MEP", "FINAL", vQty, varAutoInvoiceFees);
+			updateFee("E-0012IN", "BLD_MEP", "FINAL", vQty, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("E-0012PC");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, vQty, "Added by Script on submittal");
 		}
 		if (!matches(AInfo["Project Type"], "Standalone Storage")) {
 			updateFee("E-0006PC", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			updateFee("E-0006IN", "BLD_MEP", "FINAL", 1, varAutoInvoiceFees);
 			//adding associated row to corresponding ASI-T
 			feeInfo = getFeeCodeInfo4Building("E-0006PC");
-			addRowToFeeTable_Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
+			addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 		}
 
 	}

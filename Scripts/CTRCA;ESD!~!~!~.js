@@ -28,14 +28,19 @@
 var varAutoInvoiceFees = "N"
 if (publicUser) {
     if (matches(appTypeArray[1], "Grading Permit")) {
-        //No default fee assign to GP
+        
+        var varGradingType = getAppSpecific("GP Type");
+        logDebug("Adding Grading specific fees ...");
+		if (varGradingType == "Standard") addFee("EGP", "ESD", "FINAL", 1, varAutoInvoiceFees);
+		if (varGradingType == "Engineered") addFee("EGPENGPLANS", "ESD", "FINAL", 1, varAutoInvoiceFees);
+		if (varGradingType == "Pond") addFee("EGPPOND", "ESD", "FINAL", 1, varAutoInvoiceFees);
                
-        logDebug("Will be adding PL-EXV fee here to all GP - currently commented ...");
+        logDebug("Adding PL-EXV fee ...");
         addFee("PL-EXV", "PLN", "FINAL", 1, varAutoInvoiceFees);
     }
 
     if (matches(appTypeArray[1], "Record of Survey")) {
-        logDebug("Adding/updating EROS fee ...");
+        logDebug("Adding EROS fee ...");
         addFee("EROS", "ESD", "FINAL", 1, varAutoInvoiceFees);
     }
 
@@ -43,7 +48,7 @@ if (publicUser) {
     //ESD TECH-FEE Exemptions, as of 11/20/2026: ESECURITY, EWINTERIZ
     logDebug("Adding TECH-FEE ...");
     if (matches(appTypeArray[1], "Grading Permit", "Record of Survey")) {
-        addFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
+        updateFee("TECH-FEE", "ADMIN", "FINAL", 1, varAutoInvoiceFees);
     }
 }  
 //#endregion FEE CALCULATIONS
