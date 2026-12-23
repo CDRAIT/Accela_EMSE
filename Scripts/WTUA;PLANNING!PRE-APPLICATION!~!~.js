@@ -113,8 +113,14 @@ if(wfStatus == "Pre-Application Complete")
 			if(AInfo["Is this a Major Project"] == "Yes")
 			{				
 				var predevAltId = getAppSpecific("Enter your Pre-Development Number if this is a Major Project",pCapId);
-				validateConnectPreDevProject4Planning(predevAltId, cCapId);
-				
+				validationResult =  validateConnectPreDevProject4Planning(predevAltId, cCapId); //REVIEW: AFTER 1/1/2027 - Needs review 
+				if(!validationResult)
+				{
+					logDebug("Failed to validate and connect Pre-Development record: " + predevAltId);
+					showMessage = true;
+					logMessage("Failed to validate and connect Pre-Development record: " + predevAltId);
+					
+				}
 			}
 			
 			/* Assign Project to Staff */
@@ -261,7 +267,7 @@ if(wfStatus == "Pre-Application Complete")
  * @author Abe 12/12/2026
  * @param {String} preDevProjectAltId 
  * @param {object} minorProjectCapId - The Cap ID object of the minor project record.
- * @returns {void} This function does not return a value.
+ * @returns {boolean} This function returns true if the pre-development record is successfully validated and connected, otherwise false.
  */
 function validateConnectPreDevProject4Planning(preDevProjectAltId, minorProjectCapId) {
 	var predevCapId = null;
@@ -269,9 +275,12 @@ function validateConnectPreDevProject4Planning(preDevProjectAltId, minorProjectC
 	var predevStatus = null;
 
 	var capIdResult = aa.cap.getCapID(preDevProjectAltId);
-	if (capIdResult.getSuccess()) {
+
+	if (capIdResult.getSuccess())
 		predevCapId = capIdResult.getOutput();
-	}
+	else
+		return false;
+	
 	if (predevCapId != null) {
 		var vCap = aa.cap.getCap(predevCapId).getOutput();
 		var appTypeResult = vCap.getCapType();
@@ -284,10 +293,10 @@ function validateConnectPreDevProject4Planning(preDevProjectAltId, minorProjectC
 		var result = aa.cap.createAppHierarchy(minorProjectCapId, predevCapId);
 		logDebug("Result of creating app hierarchy = " + result.getSuccess());
 	}
-	else {
-		showMessage = true;
-		logDebug("The entered Pre-Development record (" + preDevProjectAltId + ") could not be found or not valid.");
+	else {		
+		return false;
 	}
+	return true;
 }
 
 //#endregion INTERNAL FUNCTIONS FOR THIS SCRIPT
