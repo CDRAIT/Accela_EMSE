@@ -92,33 +92,35 @@ if (publicUser) {
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "INSTALL LOCATION: " + AInfo['SOLAR - Install Location'] + "\n\n" +
 			"CURRENT MAIN AMPERAGE: " + AInfo['SOLAR - Current Panel Amperage'] + "\n\n" + "PANEL CHANGEOUT: " + AInfo['SOLAR - Panel Changeout'] + "\n\n"
 			+ "PROPOSED AMPERAGE: " + AInfo['SOLAR - Proposed Panel Amperage'] + "\n\n" + "INVERTER TYPE/SIZE: " + AInfo['SOLAR - Inverter Type Size'] + "\n\n"
-			+ "NUMBER OF PANELS/TYPE: " + AInfo['SOLAR - Panel Number and Type'] + "\n\n" + "MOUNTING SYSTEM: " + AInfo['SOLAR - Mounting System'] + "\n\n"
+			+ "# OF PANELS/TYPE: " + AInfo['SOLAR - Panel Number and Type'] + "\n\n" + "MOUNTING SYSTEM: " + AInfo['SOLAR - Mounting System'] + "\n\n"
 			+ "SYSTEM OUTPUT (kW DC): " + AInfo['SOLAR - System Output'] + "\n\n" + "TRENCHING / GRADING: " + AInfo['SOLAR - Trenching or Grading'] + " "
-			+ AInfo['SOLAR - Trenching or Grading Desc'];
+			+ AInfo['SOLAR - Trenching or Grading Desc'] + "\n\n" + "ESS BEING INSTALLED: " + AInfo['SOLAR - Include ESS'] + "\n\n" 
+			+ "# OF ESS BEING INSTALLED: " + AInfo['SOLAR - Number ESS'] + "\n\n";
 	}
 
 	if (AInfo['Scope of Work'] == "Electrical Service") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "PANEL AMPERAGE: " + AInfo['ELECTRICAL- Panel Amperage'] + "\n\n"
-			+ "SERVICE LOCATION CHANGE? " + AInfo['ELECTRICAL- Service Location Change'] + "\n\n";
+			+ "SERVICE LOCATION CHANGE: " + AInfo['ELECTRICAL- Service Location Change'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work'] == "HVAC Change Out") {
+	if (AInfo['Scope of Work'] == "HVAC") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF SYSTEMS: " + AInfo['MECHANICAL - Number of Systems'] + "\n\n";
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF SYSTEMS: " + AInfo['MECHANICAL - Number of Systems'] + "\n\n"
+		+ "SYSTEM CAPACITY (BTU): " + AInfo['MECHANICAL - System Capacity'] + "\n\n";
 	}
 
 	if (AInfo['Scope of Work'] == "Gas Meter Change Out") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "SERVICE LOCATION CHANGE? " + AInfo['PLUMBING - Work Location'] + "\n\n";
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "SERVICE LOCATION CHANGE: " + AInfo['PLUMBING - Work Location'] + "\n\n";
 	}
 
 	if (AInfo['Scope of Work'] == "Water Heater") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "HEAT SOURCE: " + AInfo['WATERHEATER - Heat Source'] + "\n\n"
 			+ "REPLACEMENT / ADDITIONAL: " + AInfo['WATERHEATER - Replacement or Additional'] + "\n\n" + "TYPE: " + AInfo['WATERHEATER - Type'] + "\n\n"
-			+ "SIZE (gallons): " + AInfo['WATERHEATER - Size'] + "\n\n" + "UNIT LOCATION: " + AInfo['WATERHEATER - Unit Location']
-			+ "NUMBER OF SQUARES: " + AInfo['WATERHEATER - Number of Squares'] + "\n\n";
+			+ "SIZE (gallons): " + AInfo['WATERHEATER - Size'] + "\n\n" + "UNIT LOCATION: " + AInfo['WATERHEATER - Unit Location'] + "\n\n"
+			+ "# OF SYSTEMS: " + AInfo['WATERHEATER - Number of Systems'] + "\n\n";
 	}
 
 	if (AInfo['Scope of Work'] == "Reroof") {
@@ -126,13 +128,13 @@ if (publicUser) {
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "STRUCTURE: " + AInfo['REROOF - Structure Being Reroofed'] + "\n\n"
 			+ "MATERIAL / ASSEMBLY: " + AInfo['REROOF - Material or Assembly'] + "\n\n" + "CURRENT ROOF: " + AInfo['REROOF - Current Roof Covering'] + "\n\n"
 			+ "OVERLAYING EXISTING: " + AInfo['REROOF - Overlay Existing Roof'] + "\n\n" + "# OF EXISTING LAYERS: " + AInfo['REROOF - Number of Existing Layers'] + "\n\n"
-			+ "NUMBER OF SQUARES: " + AInfo['REROOF - Number of Squares'] + "\n\n";
+			+ "# OF SQUARES: " + AInfo['REROOF - Number of Squares'] + "\n\n";
 	}
 
 	if (AInfo['Scope of Work'] == "Window/Door Change Out") {
 		varUpdateWorkDesc = true;
 		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF WINDOWS/DOORS REPLACED: " + AInfo['WINDOWCHANGE - Windows Being Replaced'] + "\n\n"
-			+ "CHANGES IN WINDOW/DOOR HEADER SIZE? " + AInfo['WINDOWCHANGE - Size Changes'] + "\n\n";
+			+ "CHANGES IN WINDOW/DOOR HEADER SIZE: " + AInfo['WINDOWCHANGE - Size Changes'] + "\n\n";
 	}
 
 	if (AInfo['Scope of Work'] == "Electric Vehicle Charging Station (EVCS)") {
@@ -149,20 +151,19 @@ if (publicUser) {
 
 	if (AInfo['Scope of Work'] == "Generator") {
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "NUMBER OF GENERATORS BEING INSTALLED: " + AInfo['GENERATOR - Number of Generators'] + "\n\n";
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "# OF GENERATORS BEING INSTALLED: " + AInfo['GENERATOR - Number of Generators'] + "\n\n";
 	}
 
-	if (AInfo['Scope of Work'] == "Solar Ground Mount") { //FIXME: TBD based on the new ASI field naming convention for Solar Ground Mount
+	if (AInfo['Scope of Work'] == "Solar Ground Mount") { 
 		varUpdateWorkDesc = true;
-		varNewWorkDesc = workDescGet(capId) + "\n\n" + "INSTALL LOCATION: " + AInfo['SOLAR GROUND- Install Location'] + "\n\n" +
-			"CURRENT MAIN AMPERAGE: " + AInfo['SOLAR GROUND- Current Panel Amperage'] + "\n\n" + "PANEL CHANGEOUT: " + AInfo['SOLAR - Panel Changeout'] + "\n\n"
-			+ "PROPOSED AMPERAGE: " + AInfo['SOLAR - Proposed Panel Amperage'] + "\n\n" + "INVERTER TYPE/SIZE: " + AInfo['SOLAR - Inverter Type Size'] + "\n\n"
-			+ "NUMBER OF PANELS/TYPE: " + AInfo['SOLAR - Panel Number and Type'] + "\n\n" + "MOUNTING SYSTEM: " + AInfo['SOLAR - Mounting System'] + "\n\n"
-			+ "SYSTEM OUTPUT (kW DC): " + AInfo['SOLAR - System Output'] + "\n\n" + "TRENCHING / GRADING: " + AInfo['SOLAR - Trenching or Grading'] + " "
-			+ AInfo['SOLAR - Trenching or Grading Desc'];
+		varNewWorkDesc = workDescGet(capId) + "\n\n" + "INSTALL LOCATION: " + AInfo['SOLAR GROUND - Install Location'] + "\n\n" +
+			"CURRENT MAIN AMPERAGE: " + AInfo['SOLAR GROUND - Current Panel Amperage'] + "\n\n" + "PANEL CHANGEOUT: " + AInfo['SOLAR GROUND - Panel Changeout'] + "\n\n"
+			+ "PROPOSED AMPERAGE: " + AInfo['SOLAR Ground - Proposed Panel Amperage'] + "\n\n" + "INVERTER TYPE/SIZE: " + AInfo['SOLAR GROUND - Inverter Type Size'] + "\n\n"
+			+ "# OF PANELS/TYPE: " + AInfo['SOLAR GROUND - Panel Number and Type'] + "\n\n" + "MOUNTING SYSTEM: " + AInfo['SOLAR GROUND - Mounting System'] + "\n\n"
+			+ "SYSTEM OUTPUT (kW DC): " + AInfo['SOLAR GROUND - System Output'] + "\n\n" + "TRENCHING / GRADING: " + AInfo['SOLAR GROUND - Trenching or Grading'] + "\n\n"
+			+ "TRENCHING / GRADING DESC: " + AInfo['SOLAR GROUND - Trenching or Grading Desc'] + "\n\n" + "ESS BEING INSTALLED: " + AInfo['SOLAR GROUND - Include ESS'] + "\n\n"
+			+ "# OF ESS BEING INSTALLED: " + AInfo['SOLAR GROUND - Number ESS'] + "\n\n";
 	}
-
-
 
 
 	if (varUpdateWorkDesc) {

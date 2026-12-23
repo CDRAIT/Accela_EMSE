@@ -111,6 +111,17 @@ if (appTypeArray[2] == "Limited") {
 logDebug("Fee lookup table is " + varLookupTable);
 
 if(!publicUser){
+	logDebug("Adding Energy and Accessibility Compliance fees by Type of Work to Guest House... ");
+	if (appTypeArray[3] == "Other") {
+		if (matches(getAppSpecific("Scope of Work"), "Guest House")) {
+			if (getAppSpecific("Type of Work") == "New")
+				updateFee("B-0112", "BLD_MISC", "FINAL", 1, "N");
+			if (matches(getAppSpecific("Type of Work"), "Addition", "Alteration"))
+				updateFee("B-0117", "BLD_MISC", "FINAL", 1, "N");
+		}
+	}
+
+
 	logDebug("Adding Residential fees for non-public users... ");
 	var feeStr = lookup(varLookupTable, AInfo["Scope of Work"]);
 	if (!isEmpty(feeStr)) {

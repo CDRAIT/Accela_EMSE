@@ -46,6 +46,30 @@ if(appTypeArray[2] == "Limited") {
 if (publicUser) {
 	logDebug("Adding Commercial fees for Public users ...");
 
+	if (appTypeArray[2] == "Full Review") {
+		if (matches(getAppSpecific("Scope of Work"), "Accessory Structure")) {
+			if (getAppSpecific("Type of Work") == "New") {
+				updateFee("B-0112", "BLD_MISC", "FINAL", 1, "N");
+				updateFee("B-0113", "BLD_MISC", "FINAL", 1, "N");
+			}
+			if (matches(getAppSpecific("Type of Work"), "Addition", "Alteration")) {
+				updateFee("B-0118", "BLD_MISC", "FINAL", 1, "N");
+			}
+		}
+		if (matches(getAppSpecific("Scope of Work"), "Multi-Family")) {
+			if (getAppSpecific("Type of Work") == "New") {
+				updateFee("B-0112", "BLD_MISC", "FINAL", 1, "N");
+				updateFee("B-0113", "BLD_MISC", "FINAL", 1, "N");
+				updateFee("0130", "BLD_IMPACT_FEES", "FINAL", 1, "N");
+				updateFee("0756", "BLD_IMPACT_FEES", "FINAL", 1, "N");
+			}
+			if (matches(getAppSpecific("Type of Work"), "Addition", "Alteration")) {
+				updateFee("B-0117", "BLD_MISC", "FINAL", 1, "N");
+				updateFee("B-0118", "BLD_MISC", "FINAL", 1, "N");
+			}
+		}
+	}
+
 	var feeStr = lookup(varLookupTable, AInfo["Scope of Work"]);
 	if (!isEmpty(feeStr)) {
 		addedFees = addFees2Record4Building(feeStr, feePeriod, feeQty, varAutoInvoiceFees);
