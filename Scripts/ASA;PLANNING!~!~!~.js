@@ -114,7 +114,7 @@ if (typeof (PROJECT) == "object") {
 		var varEntitlement = null;
 		if (tableRowArr["Primary"] == "CHECKED")
 			varEntitlement = tableRowArr["Entitlement"];
-		varShortNotes += varEntitlement + "; ";
+		varShortNotes = varEntitlement;
 	}
 }
 if (!isEmpty(varShortNotes)) {
