@@ -29,7 +29,7 @@ if(currentUserID == "MHELVIC" || currentUserID == "EAFTAHI") {
 }
 
 var add5MCondition = true;
-var condArray = getConditions("Building - Notification", "Applied", "Project Valuation Exceeds $5M", "Notice"); 
+var condArray = getCAPConditions("Building - Notification", "Applied", "Project Valuation Exceeds $5M", "Notice"); 
 if(condArray.length > 0) {
 	add5MCondition = false;
 }
