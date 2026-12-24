@@ -21,11 +21,27 @@
 |         : TDunn 05/19/2026 added Improvement Plan Type as part of exclusion rule Imp Plan records
 |         : TDunn 06/02/2026 increased back dating for feeGetTotByDateRange from -730 to -1460
 |         : Abe   09/02/2026 Removed the ESD from TECH Fee Calcs for TEST in NP1
+|         : Abe   12/23/2026 Commented all logice ralated to TECH fee - old version
 /---------------------------------------------------------------------------------------------------------------------*/
 
-if(currentUserID == "TDUNN" || currentUserID == "EAFTAHI") {
+if(currentUserID == "MHELVIC" || currentUserID == "EAFTAHI") {
 	showDebug = 1;
 }
+
+var add5MCondition = true;
+var condArray = getConditions("Building - Notification", "Applied", "Project Valuation Exceeds $5M", "Notice"); 
+if(condArray.length > 0) {
+	add5MCondition = false;
+}
+
+
+if (calcValue >= 5000000 && add5MCondition) {
+	logDebug("Valuation is : " + calcValue + ", Adding 5M condition");
+	addStdCondition("Building - Notification", "Project Valuation Exceeds $5M", "", "");
+}
+
+/* 
+
 // Start of variable declaration
 //===================================
 var thisAmt = 0;
@@ -169,3 +185,4 @@ if(!matches(appTypeArray[0],"ESD"))
 	comment("Tech fee does not apply to " + appTypeArray[1]);
 	comment("Tech fee does not apply to " + appTypeArray[0]);
 }
+ */
