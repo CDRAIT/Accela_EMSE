@@ -74,10 +74,10 @@ updateTask("Submittal Review", "Received", "Possession Start Date logged by syst
 //when publicUser fileDate doesnt represent the actual submission date, then deadlines are incorrect. so used current sysDate string
 if (publicUser)
 	if (matches(appTypeArray[1], "Residential", "Commercial") && appTypeArray[2] == "Limited")
-		if (getAppSpecific("Type of Work") == "Alteration" && getAppSpecific("Scope of Work") == "Electric Vehicle Charging Station (EVCS)")
-			if (getAppSpecific("EVCS Units Qty") == "1-25 units")
+		if (getAppSpecific("Type of Work") == "MEP" && getAppSpecific("Scope of Work") == "Electric Vehicle Charging Station (EVCS)")
+			if ((getAppSpecific("EVCS Units Qty") * 1) <= 25)
 				editAppSpecific("EVCS Processing Deadline", dateAdd(sysDateMMDDYYYY, 5, " "));
-			else if (getAppSpecific("EVCS Units Qty") == "26+ units")
+			else if ((getAppSpecific("EVCS Units Qty") * 1) > 25)
 				editAppSpecific("EVCS Processing Deadline", dateAdd(sysDateMMDDYYYY, 10, " "));
 			else
 				logDebug('***Error***: "EVCS Units Qty" is undefined!');

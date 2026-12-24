@@ -56,11 +56,11 @@ if (appTypeArray[2] == "Limited")
     // supporting both new and old WfProcess
     if ((wfProcess == "BLD_20230501_MAIN" && wfTask == "Submittal Review" && wfStatus == "Submittal Accepted") || (wfProcess == "BLD_20181201_MAIN  " && wfTask == "Application Submittal" && wfStatus == "Complete"))
 	{
-      if (getAppSpecific("EVCS Units Qty") == "1-25 units")
+      if ((getAppSpecific("EVCS Units Qty") * 1) <= 25)
 	  {
         editAppSpecific("EVCS Issuance Deadline", dateAdd(wfDateMMDDYYYY, 20, " "));
 	  }
-      else if (getAppSpecific("EVCS Units Qty") == "26+ units")
+      else if ((getAppSpecific("EVCS Units Qty") * 1) > 25)
 	  {
         editAppSpecific("EVCS Issuance Deadline", dateAdd(wfDateMMDDYYYY, 40, " "));
 	  }

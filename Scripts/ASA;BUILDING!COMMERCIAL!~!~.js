@@ -41,14 +41,6 @@ if (appTypeArray[2] == "Limited") {
 	varLookupTable = "SDL: BLD COMM LMTD SoW";
 }
 
-//IT Request# 1911 - EV Charging Station
-if (appTypeArray[2] == "Limited" && !publicUser) {
-	if (getAppSpecific("Type of Work") == "MEP" && getAppSpecific("Scope of Work") == "Electric Vehicle Charging Station (EVCS)") {
-		if (getAppSpecific("EVCS Units Qty") == "1-25 units") { editAppSpecific("EVCS Processing Deadline", dateAdd(fileDate, 5, " ")); }
-		if (getAppSpecific("EVCS Units Qty") == "26+ units") { editAppSpecific("EVCS Processing Deadline", dateAdd(fileDate, 10, " ")); }
-	}
-}
-//End of IT Request# 1911
 
 
 editAppSpecific("Plan Check Expiration", dateAdd(null, 365));

@@ -54,15 +54,6 @@ if ((appTypeArray[2] == "Full Review" && matches(appTypeArray[3], "Other", "Resi
 	editTaskDueDate("Submittal Review", dateAdd(null, 2), "BLD_20230501_MAIN");
 }
 
-//IT Request# 1911 - EV Charging Station
-if (!publicUser && appTypeArray[2] == "Limited") {
-	if (getAppSpecific("Type of Work") == "MEP" && getAppSpecific("Scope of Work") == "Electric Vehicle Charging Station (EVCS)") {
-		if (getAppSpecific("EVCS Units Qty") == "1-25 units") { editAppSpecific("EVCS Processing Deadline", dateAdd(fileDate, 5, " ")); }
-		if (getAppSpecific("EVCS Units Qty") == "26+ units") { editAppSpecific("EVCS Processing Deadline", dateAdd(fileDate, 10, " ")); }
-	}
-}
-
-
 //#endregion VARIABLES INITIALIZATION & ASI MODIFICATION
 
 //#region =================================================
