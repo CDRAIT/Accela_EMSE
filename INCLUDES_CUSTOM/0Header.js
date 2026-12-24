@@ -119,9 +119,9 @@
 |                        - addRowToFeeTable_Building()
 |                        - getFeeCodeInfo4Building()
 |                        - updateFeesFromAsit_Building()
-|   12/14/2026 Abe  >> added addRowtoFeeTable_Building() for adding rows to fee ASI-T in Building module
+|   12/14/2026 Abe  >> added addRowtoFeeTable4Building() for adding rows to fee ASI-T in Building module
 |   12/14/2026 Abe  >> added keepHighestFeesRemoveOthers() for planning module - keeps only the highest fee from a schedule
-|
+|   12/24/2026 Abe  >> updated addFees2Record4Building() for Impact, fire, and affordable housing fees
 |
 /---------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
