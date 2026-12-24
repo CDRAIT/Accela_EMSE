@@ -169,10 +169,9 @@ if (!publicUser && appTypeArray[1] != "Pre-Application") {
 				if (thisFee.substring(0, 2) == "PL") {
 					//updateFee(fcode, fsched, fperiod, fqty, finvoice, pDuplicate, pFeeSeq)
 					updateFee(thisFee, feeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
-				}
-				if (addFireFees && thisFee.substring(0, 2) == "90") {
-					//updateFee(fcode, fsched, fperiod, fqty, finvoice, pDuplicate, pFeeSeq)
-					updateFee(thisFee, "FIRE PLANNER FEES", feePeriod, feeQty, varAutoInvoiceFees);
+				}else {
+					fireFeeSchedule = getFeeCodeScheduleBuilding(thisFee, null);  //NOTE: used this function to get the FIRE PLANNER FEES schedule when applicable
+					updateFee(thisFee, fireFeeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
 				}
 			}
 			logDebug("Checking 'Primary Entitlement' & updating fees accordingly ...");
