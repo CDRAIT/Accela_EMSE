@@ -18,7 +18,8 @@
 |         : Abe    12/03/2026 Added Fee Study
 |         : Abe    12/03/2026 Removed IT Request# 1865 & 1998 - logic for "BLD_20181201_MAIN"
 |                             See Old version of CTRCA!Building!Residential!Full Review!~ script for details
-|         :Abe     12/18/2026 updated Solar App fee calculation
+|         : Abe     12/18/2026 updated Solar App fee calculation
+|         : Abe     12/25/2026 added TECH fee to the solar app 
 /==========================================================================================================*/
 // Before Fee Study Stuation:
 //NOTE: There is no Fee Calc in the CTRCA;BLD!Res!Pv Solar!~
@@ -61,7 +62,7 @@ var feeQty = 1;
 var varAutoInvoiceFees = "N";
 var doLimited = false;
 var doSolarApp = false;
-var addTechFee = true;
+
 
 var varLookupTable = "SDL: BLD RES FULL REVIEW SoW";  //for Residential Full Review Other
 
@@ -86,7 +87,7 @@ if (appTypeArray[3] == "Solar App") {
 	varLookupTable = "SDL: BLD SolarApp SoW";
 	varAutoInvoiceFees = "Y";
 	doSolarApp = true;
-	addTechFee = false;
+	addTechFee = true;
 }
 
 logDebug("Fee lookup table is " + varLookupTable);
@@ -298,8 +299,6 @@ if (publicUser) {
 					addRowToFeeTable4Building(feeInfo.asitName, feeInfo.rowDesc, 1, "Added by Script on submittal");
 				}
 			}
-
-
 		}
 	}
 
@@ -338,8 +337,9 @@ if (publicUser) {
 
 	}
 
-	if (addTechFee) {
-		updateFee("TECH-FEE", "ADMIN", "FINAL", 1, "N");
+	//updating TECH-FEE to Invoiced for Limited and Solar Applications
+	if (doLimited || doSolarApp) {
+		updateFee("TECH-FEE", "ADMIN", "FINAL", 1, "Y");
 	}
 }
 

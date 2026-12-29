@@ -1061,16 +1061,20 @@ if(matches(appTypeArray[1],"Revision") && wfProcess == "BLD_20231116_REV")
 			saveCapId = capId;
 			capId = pCapId;
 			
-			// Abe 12/15/2026: Commented out Park Fee update as per Fee Study
-			//if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}  
-
+			vCap = aa.cap.getCap(pCapId).getOutput();
+			vAppTypeResult = vCap.getCapType();	
+			vAppTypeString = vAppTypeResult.toString();
+	
+			// Abe 12/15/2026: swapped "PARK" fee with "0753" fee code for Park Fee
+			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("0753","BLD_IMPACT_FEES","FINAL",1,"N");}  
 			if(matches(AInfo["Employee Accommodation Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG EAF","AFFORDABLE HOUSING","FINAL",1,"N");}
+			if(matches(AInfo["Affordable Housing Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG AHF","AFFORDABLE HOUSING","FINAL",1,"N");}
+
 			//IT Req# 4076: Open Space Fee update based on app type
-			if(appTypeArray[1] == "Commercial" && matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
-			if(appTypeArray[1] == "Residential" && matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-RES","PCCP","FINAL",1,"N");}
+			if(vAppTypeString.indexOf("Commercial") > -1 && matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
+			if(vAppTypeString.indexOf("Residential") > -1 && matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-RES","PCCP","FINAL",1,"N");}
 			//if(matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
 
-			if(matches(AInfo["Affordable Housing Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG AHF","AFFORDABLE HOUSING","FINAL",1,"N");}
 			// restore capId to current revision record
 			capId = saveCapId;
 		}

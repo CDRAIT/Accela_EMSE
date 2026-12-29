@@ -112,7 +112,7 @@
 |         : TDunn 08/05/2026 fixed issue with precheck flag logic.
 |         : TDunn 08/11-13/2026 updated in possession date logic multiple places
 |         : Abe   12/15/2026 updated IT Req# 4076 (Adding OSFH fees)  
-|         :                  commented adding "PARK" fee from "P_PLN" Schdl since there's not such a fee in the new PLN schdule (Fee Study)
+|         :                  swapped "0753" fee code for "Park" Fee
 /---------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 if(matches(currentUserID,"TDUNN","EAFTAHI","MHELVIC"))
@@ -1095,7 +1095,7 @@ if(wfProcess == "BLD_20230501_MAIN")
 	}
 	
 	// Block for Planning Review for PCCP creation and TSI Fees ------------------------------
-	// Planning Fees: "PARK","P_PLN" for Park Fee; "OSFH-COM","PCCP" for Open Space; "TF-HSG AHF","AFFORDABLE HOUSING" for Affordable; "TF-HSG EAF","AFFORDABLE HOUSING" for Employee Accom
+	// Planning Fees: "0753" for Park Fee; "OSFH-COM","PCCP" for Open Space; "TF-HSG AHF","AFFORDABLE HOUSING" for Affordable; "TF-HSG EAF","AFFORDABLE HOUSING" for Employee Accom
 	if(matches(wfTask,"Planning Review"))
 	{	
 		logDebug("processing Planning Review rules");
@@ -1117,17 +1117,15 @@ if(wfProcess == "BLD_20230501_MAIN")
 				editTaskSpecific("Planning Review", "PCCP Record Number",cCapId.getCustomID());
 			}
 		}
-		if(matches(wfStatus,"Approved","Approved Pending Resubmittal"))
-		{
-			//Abe 12/15/2026: Commented out Park Fee update as per Fee Study
-			//if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}
+		if (matches(wfStatus, "Approved", "Approved Pending Resubmittal")) {
+			//Abe 12/15/2026: Swapped "PARK" fee with "0753" fee code for Park Fee
+			if (matches(AInfo["Park Fee Assessed"], "Y", "Yes", "YES")) { updateFee("0753", "BLD_IMPACT_FEES", "FINAL", 1, "N"); }
+			if (matches(AInfo["Employee Accommodation Fee Applies"], "Y", "Yes", "YES")) { updateFee("TF-HSG EAF", "AFFORDABLE HOUSING", "FINAL", 1, "N"); }
+			if (matches(AInfo["Affordable Housing Fee Applies"], "Y", "Yes", "YES")) { updateFee("TF-HSG AHF", "AFFORDABLE HOUSING", "FINAL", 1, "N"); }
 
-			if(matches(AInfo["Employee Accommodation Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG EAF","AFFORDABLE HOUSING","FINAL",1,"N");}
-
-			// IT Req# 4076: commented out since added on WTUA/BLD/COM and RES			
-			//if(matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
-
-			if(matches(AInfo["Affordable Housing Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG AHF","AFFORDABLE HOUSING","FINAL",1,"N");}
+			// IT Req# 4076: commented out since added on WTUA/BLD/COM and RES
+			// if(matches(AInfo["Open Space Fee"],"Y","Yes","YES") && appTypeArray[1] == "Commercial") { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}			
+			// if(matches(AInfo["Open Space Fee"],"Y","Yes","YES") && appTypeArray[1] == "Residential") { updateFee("OSFH-RES","PCCP","FINAL",1,"N");}
 		}
 	}
 	//-- End Planning Review block -------------------------------------------------
