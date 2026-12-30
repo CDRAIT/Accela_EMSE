@@ -87,7 +87,7 @@ if (appTypeArray[3] == "Solar App") {
 	varLookupTable = "SDL: BLD SolarApp SoW";
 	varAutoInvoiceFees = "Y";
 	doSolarApp = true;
-	addTechFee = true;
+	
 }
 
 logDebug("Fee lookup table is " + varLookupTable);

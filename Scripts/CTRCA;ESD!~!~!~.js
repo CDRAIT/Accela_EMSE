@@ -29,11 +29,10 @@ var varAutoInvoiceFees = "N"
 if (publicUser) {
     if (matches(appTypeArray[1], "Grading Permit")) {
         
-        var varGradingType = getAppSpecific("GP Type");
+        //ACA default is Standard and accordingly EGP fee added - They will modify on AA if needed
+        editAppSpecific("GP Type","Standard");
         logDebug("Adding Grading specific fees ...");
-		if (varGradingType == "Standard") addFee("EGP", "ESD", "FINAL", 1, varAutoInvoiceFees);
-		if (varGradingType == "Engineered") addFee("EGPENGPLANS", "ESD", "FINAL", 1, varAutoInvoiceFees);
-		if (varGradingType == "Pond") addFee("EGPPOND", "ESD", "FINAL", 1, varAutoInvoiceFees);
+		addFee("EGP", "ESD", "FINAL", 1, varAutoInvoiceFees);
                
         logDebug("Adding PL-EXV fee ...");
         addFee("PL-EXV", "PLN", "FINAL", 1, varAutoInvoiceFees);
