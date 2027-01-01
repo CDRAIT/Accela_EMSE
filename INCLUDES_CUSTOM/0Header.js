@@ -117,5 +117,21 @@
                                     - generateStormFloodNotice
 
 |   12/10/2026 MH   >> add deactivateTaskComplete (deactivates task but sets to complete for the UI view)
+|              Abe  >>  Starting Fee Study functions:
+|   11/09/2026 Abe  >> Addded INCLUDES_LOGGING for logging functionality
+|   12/08/2026 Abe  >> Added functions geoMessage() & copyGeoToASI() for handling geographic parcel attributes
+|   12/08/2026 Abe  >> Added following functions for fee study in Building module: 
+|                        - getFeeScheduleItems()
+|                        - getFeeCodeScheduleBuilding()
+|                        - addFees2Record4Building()
+|                        - addRowToFeeTable_Building()
+|                        - getFeeCodeInfo4Building()
+|                        - updateFeesFromAsit_Building()
+|   12/14/2026 Abe  >> added addRowtoFeeTable4Building() for adding rows to fee ASI-T in Building module
+|   12/14/2026 Abe  >> added keepHighestFeesRemoveOthers() for planning module - keeps only the highest fee from a schedule
+|   12/24/2026 Abe  >> updated addFees2Record4Building() for Impact, fire, and affordable housing fees
+|   
 |
 /---------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+eval(getScriptText("INCLUDES_LOGGING", null, true));
