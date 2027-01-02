@@ -19,7 +19,9 @@
 |         : Abe 01/01/2027   Synced branch to NP1-Fee Study and uploaded to Accela
 /=============================================================================================*/
 showDebug = false; showMessage = false;
-if (matches(currentUserID, "EAFTAHI")) { showDebug = 1; }
+if (matches(currentUserID, "EAFTAHI")) { 
+    showDebug = 1; 
+}
 
 //#region =================================================
 //        ASI MODIFICATIONS, VARIABLES & INITIALIZATION ----
@@ -29,10 +31,11 @@ if (matches(currentUserID, "EAFTAHI")) { showDebug = 1; }
 var vShortNotes = "";
 
 //converted from stdChoice ASIUA:PLN!Project!~!~
-if (typeof (PROJECT) == "object" && appTypeArray[1] == "Project")
+if (typeof (PROJECT) == "object" && appTypeArray[1] == "Project"){
     editAppSpecific("Major or Minor Project", "Minor");
+}
 
-if (typeof (PROJECT) == "object")
+if (typeof (PROJECT) == "object") {
     for (thisRow in PROJECT) {
         var vEntitlement = null;
         var tableRow = PROJECT[thisRow];
@@ -40,8 +43,9 @@ if (typeof (PROJECT) == "object")
             vEntitlement = tableRow["Entitlement"];
         vShortNotes += vEntitlement + ";";
     }
-if (vShortNotes != null)
-    updateShortNotes(vShortNotes);
+}
+if (vShortNotes != null && vShortNotes != ""){
+    updateShortNotes(vShortNotes);}
 //End of conversion
 //#endregion VARIABLES & INITIALIZATION
 
@@ -52,8 +56,8 @@ if (vShortNotes != null)
 //Start of IT Request# 2057 - ECS Notification on PLNs
 var assignedToFullName = null;
 var assignedTo = getAssignedToStaff();
-if (assignedTo != null)
-    assignedToFullName = aa.person.getUser(assignedTo).getOutput().getFullName();
+if (assignedTo != null){
+    assignedToFullName = aa.person.getUser(assignedTo).getOutput().getFullName();}
 
 var emailParameters = aa.util.newHashtable();
 addParameter(emailParameters, "$$altID$$", capIDString);
@@ -104,16 +108,13 @@ if (!publicUser && appTypeArray[1] != "Pre-Application") {
                 var thisFee = varFeeArr[index].trim();
                 logDebug("Adding fee: " + thisFee);
 
-				if (thisFee.substring(0, 2) == "PL") {
-					//updateFee(fcode, fsched, fperiod, fqty, finvoice, pDuplicate, pFeeSeq)
-					updateFee(thisFee, feeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
-				}else {
-					if (addFireFees) {
-						fireFeeSchedule = getFeeCodeScheduleBuilding(thisFee, null);  //NOTE: used this function to get the FIRE PLANNER FEES schedule when applicable
-						updateFee(thisFee, fireFeeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
-					}
-				}
-
+                if (thisFee.substring(0, 2) == "PL") {
+                    //updateFee(fcode, fsched, fperiod, fqty, finvoice, pDuplicate, pFeeSeq)
+                    updateFee(thisFee, feeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
+                } else if (addFireFees) {
+                    fireFeeSchedule = getFeeCodeScheduleBuilding(thisFee, null);  //NOTE: used this function to get the FIRE PLANNER FEES schedule when applicable
+                    updateFee(thisFee, fireFeeSchedule, feePeriod, feeQty, varAutoInvoiceFees);
+                }
             }
             logDebug("Updating Primary Entitlement Fees Regaring Primary Entitlement Selection...");
             if (!isEmpty(varPrimary) && varPrimary == "CHECKED") {
