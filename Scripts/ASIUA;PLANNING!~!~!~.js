@@ -19,8 +19,8 @@
 |         : Abe 01/01/2027   Synced branch to NP1-Fee Study and uploaded to Accela
 /=============================================================================================*/
 showDebug = false; showMessage = false;
-if (matches(currentUserID, "EAFTAHI")) { 
-    showDebug = 1; 
+if (matches(currentUserID, "EAFTAHI")) {
+    showDebug = 1;
 }
 
 //#region =================================================
@@ -31,7 +31,7 @@ if (matches(currentUserID, "EAFTAHI")) {
 var vShortNotes = "";
 
 //converted from stdChoice ASIUA:PLN!Project!~!~
-if (typeof (PROJECT) == "object" && appTypeArray[1] == "Project"){
+if (typeof (PROJECT) == "object" && appTypeArray[1] == "Project") {
     editAppSpecific("Major or Minor Project", "Minor");
 }
 
@@ -44,8 +44,9 @@ if (typeof (PROJECT) == "object") {
         vShortNotes += vEntitlement + ";";
     }
 }
-if (vShortNotes != null && vShortNotes != ""){
-    updateShortNotes(vShortNotes);}
+if (vShortNotes != null && vShortNotes != "") {
+    updateShortNotes(vShortNotes);
+}
 //End of conversion
 //#endregion VARIABLES & INITIALIZATION
 
@@ -56,8 +57,9 @@ if (vShortNotes != null && vShortNotes != ""){
 //Start of IT Request# 2057 - ECS Notification on PLNs
 var assignedToFullName = null;
 var assignedTo = getAssignedToStaff();
-if (assignedTo != null){
-    assignedToFullName = aa.person.getUser(assignedTo).getOutput().getFullName();}
+if (assignedTo != null) {
+    assignedToFullName = aa.person.getUser(assignedTo).getOutput().getFullName();
+}
 
 var emailParameters = aa.util.newHashtable();
 addParameter(emailParameters, "$$altID$$", capIDString);
@@ -77,7 +79,7 @@ if (appTypeArray[1] != "Pre-Application" && matches(AInfo["ECSNotificationSent"]
 //#region =================================================
 //        FEE CALCULATIONS ----
 //#region =================================================
-var feeSchedule = "PLN"; 
+var feeSchedule = "PLN";
 var feeQty = 1; // Default fee quantity
 var feePeriod = "FINAL";
 var varAutoInvoiceFees = "N";
@@ -90,8 +92,8 @@ logDebug("Loading FIRE DISTRICT Parcel Attribute...");
 varFireDistrict = getAppSpecific("Fire District", capId);
 logDebug("Loaded FIRE DISTRICT: " + varFireDistrict);
 if (varFireDistrict && varFireDistrict.indexOf("Placer County") != -1) {
-	addFireFees = true;
-	logDebug("Fees from 'FIRE PLANNER FEES' will be added if there's any!");
+    addFireFees = true;
+    logDebug("Fees from 'FIRE PLANNER FEES' will be added if there's any!");
 }
 
 if (!publicUser && appTypeArray[1] != "Pre-Application") {
@@ -185,10 +187,10 @@ if (!publicUser && appTypeArray[1] != "Pre-Application") {
         }
     }
     //Adding logic to keep the highest fire fee and remove others
-	if (addFireFees) {
-		logDebug("Checking fire fees for the highest amount ...");
-		keepHighestFeeRemoveOthers(capId, "FIRE PLANNER FEES");
-	}
+    if (addFireFees) {
+        logDebug("Checking fire fees for the highest amount ...");
+        keepHighestFeeRemoveOthers(capId, "FIRE PLANNER FEES");
+    }
 
 }//end of non-public user check
 
@@ -238,7 +240,7 @@ addParameter(emailParameters, "$$assigneeName$$", assignedToFullName);
 if(appTypeArray[1] != "Pre-Application" && matches(AInfo["ECSNotificationSent"], 'No', '', 'Undefined') && AInfo["Major or Minor Project"]== "Major"){
     sendNotification(defaultFrom, "","", "ECS_NOTICE_UPDATE_TO_MAJOR_PROJECT", emailParameters, null);
     editAppSpecific("ECSNotificationSent", "Yes"); 
-    aa.sendMail(defaultFrom, "eaftahi@placer.ca.gov", "", "DEBUG: "+ "ASIUA:PLANNING/*/*/*)", debug);
+    aa.sendMail(defaultFrom, "eaftahi@placer.ca.gov", "", "DEBUG: "+ "ASIUA:PLANNING/~/~/~)", debug);
 } 
 //End of IT Request # 2057 
 */
