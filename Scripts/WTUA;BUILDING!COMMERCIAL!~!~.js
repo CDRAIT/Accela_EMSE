@@ -23,7 +23,7 @@
 |         : TDunn 01/23/2026 added updating Revisions and Deferred with Parent record type (Res or Com)
 |         : TDunn 07/29/2026 added updating in possession date for revision and deferred Submittal Review
 |         : TDunn 08/25/2026 deployed to production
-|
+|         : Abe   01/01/2027 updated EVCS Units Qty logic to handle numeric comparison - Fee Study
 /-----------------------------------------------------------------------------------------------------------------------*/
 if (matches(currentUserID, "TDUNN", "EAFTAHI", "MHELVIC")) {
 	showDebug = 1;
@@ -198,11 +198,11 @@ if (appTypeArray[2] == "Limited")
     // supporting both new and old WfProcess
     if ((wfProcess == "BLD_20230501_MAIN" && wfTask == "Submittal Review" && wfStatus == "Submittal Accepted") || (wfProcess == "BLD_20181201_MAIN  " && wfTask == "Application Submittal" && wfStatus == "Complete"))
 	{
-      if (getAppSpecific("EVCS Units Qty") == "1-25 units")
+      if ((getAppSpecific("EVCS Units Qty") * 1) <= 25)
 	  {
         editAppSpecific("EVCS Issuance Deadline", dateAdd(wfDateMMDDYYYY, 20, " "));
 	  }
-      else if (getAppSpecific("EVCS Units Qty") == "26+ units")
+      else if ((getAppSpecific("EVCS Units Qty") * 1) > 25)
 	  {
         editAppSpecific("EVCS Issuance Deadline", dateAdd(wfDateMMDDYYYY, 40, " "));
 	  }

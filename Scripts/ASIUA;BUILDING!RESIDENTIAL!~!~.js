@@ -29,13 +29,60 @@
 |         : TDunn 08/31/2025 deployed to GitHub
 |         : Abe   11/07/2025 added IT Req 2694 - Pool Letter ASI
 |         : TDunn 11/17/2025 added test for SVC_AGENT user to halt executing ASIUA actions
-|
+|         : Abe   12/07/2026 Added $5M Project Valuation condition
+|         : Abe   12/05/2026 added Fee Study logic
+|         : Abe   12/18/2026 Commented the IMPACT FEE Section since it's not in the fee study - perhaps be added back later if needed.
+|         : Abe   01/01/2027 Synced branch to NP1 Fee Study and uploaded to Accela
+
 /==========================================================================================================*/
-if(matches(currentUserID,"TDUNN","EAFTAHI")) 
-{
+if (matches(currentUserID, "EAFTAHI")) {
 	showDebug = 1;
 }
-logDebug("Running ASA:Building Residential in ASIUA mode");
+logDebug("Running ASIUA:Building Residential...");
+
+
+//IT Req 2694 - Pool Letter ASI
+if (getAppSpecific("Pool Letter Mailed") == "CHECKED") {
+	createCapComment("Pool Safety Regulation letter mailed.");
+}
+//End of IT Req 2694
+
+
+//#region =================================================
+//        CONDITIONS AND FLAGS ----
+//#region =================================================
+// Check for $5M project valuation and add condition if necessary
+if (!publicUser && calcValue >= 5000000) {
+	if (!appHasCondition("Building - Notification", "Applied", "Project Valuation Exceeds $5M", "Notice")) {
+		addStdCondition("Building - Notification", "Project Valuation Exceeds $5M", "", "");
+	}
+}
+//#endregion CONDITIONS AND FLAGS
+
+
+//#region =================================================
+//        FEE CALCULATIONS ----
+//#region =================================================
+
+if (currentUserID != "SVC_AGENT" && !publicUser) {
+	var feeQty = 1;
+
+	// Update fees from ASIT for Building
+	updateFeesFromAsit_Building();
+
+	//NOTE: REMOVED ADDING IMPACT FEES FOR ADU & JADU
+	// Abe 12/18/2026 Commented Impact Fees
+
+}
+//#endregion FEE CALCULATIONS
+
+
+aa.sendMail(defaultFrom, "eaftahi@placer.ca.gov", "", " DEBUG: ASIUA;Building!Residential!~!~ (PROD): Post Fee Study", debug);
+
+
+/**************************** Abe 01/01/2027 >> Commented Pre Fee Study scripts ****************************/
+
+/* 
 var varAutoInvoiceFees = "N";
 
 //Abe: IT Request # 1978: chenged IF clause to exclude the "Solar Roof Mount" apps
@@ -304,7 +351,7 @@ if(currentUserID != "SVC_AGENT")
 //sendResult = aa.sendMail("noreply@placer.ca.gov","tdunn@truepointsolutions.com", "", "Testing Limited submittal in prod", debug);
 //sendResult = aa.sendMail("noreply@placer.ca.gov","eaftahi@placer.ca.gov", "", "ASIUA;Building!Residential!~!~ in prod", debug);
 
-
+ */
 // PVLDAIR,PVLDAIW,PVLDAIRW,PVLDAIJT,PVLDAIS,PVLDAISD,PVLDAIOS,PVLDAIROW,PVLDAIEM,PVLDAIRVSP,PVLDAIADM,PVLDASS,PVLDAST,PVLDASADM,PVLDANP,PVLDANPIL,PVLDANPADM,PVLDACP,PVLDACPADM,PVLDASAC,PVLDASACADM,PVRIEGO99-AR,PVROSETMPR-AR,PVTIER2R-AR,PVAGWATER
 /* FF|0903,FF|0790,FF|0711 ELEC
 FF|0903,FF|0790,FF|0712	Mech

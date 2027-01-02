@@ -17,22 +17,3 @@ if(currentUserID == "TDUNN") {
 }
 logDebug("Running ASA:Building Residential PV Solar");
 var autoInvoiceFees = "Y";
-
-/*
-if(appTypeArray[3] == "Solar App")
-{
-	if(AInfo["Project Type"] == "PV Solar and Storage")
-	{
-		addFee("0711","B_RES","FINAL",1,autoInvoiceFees);
-	}
-	if(AInfo["Panel Upgrade"] == "Yes")
-	{
-		addFee("0711","B_RES","FINAL",1,autoInvoiceFees);
-	}
-	addFee("0903","B_RES","FINAL",1,autoInvoiceFees);
-	addFee("0790","B_RES","FINAL",1,autoInvoiceFees);
-	addFee("0731","B_RES","FINAL",1,autoInvoiceFees);
-	addFee("TECH","ACCOUNTING","FINAL",1,autoInvoiceFees);
-	
-}
-*/

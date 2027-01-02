@@ -14,13 +14,17 @@
 |         : eaftahi 12/07/2023 added "Addressing" Ad Hoc task req# 1865
 |         : eaftahi 01/16/2025 IT Req# 2221 Fee deferral - SB937 
 |         : eaftahi 04/09/2024 IT Request# 2035 - updated ADU Fees
-|         : TDunn  12/31/2025 Remarked out addition of adHoc tasks
+|         : TDunn   12/31/2025 Remarked out addition of adHoc tasks
 |         : eaftahi 04/07/2026 Added IT Request# 2698
 |         : Abe     07/29/2026 Commented "Plan Check Expiration" update, since it is already being updated in CTRCA;Building!~!~!~.js
+|         : Abe     01/01/2027 Commented whole branch due to Fee Study
 |
 /==========================================================================================================*/
 
 
+
+/**************************** Abe 01/01/2027 >> Commented Pre Fee Study scripts ****************************/
+/* 
 logDebug("Running CTRCA:Building Residential");
 var varAutoInvoiceFees = "N";
 
@@ -194,11 +198,11 @@ if(publicUser && !appMatch("Building/Residential/Limited/*")) {
 		if(AInfo["ParcelAttribute.SPECIFIC PLAN"] == "Martis Valley West Parcel SP" && specFeeCodes[thisCode] == "TF-HSG MVW") {updateFee("TF-HSG MVW","AFFORDABLE HOUSING","FINAL",1,"N");}
 
 	}
-	/* 	SInce there's same thing on CTRCA;Building!~!~!~.js, we don't need to add it here.
+	//Since there's same thing on CTRCA;Building!~!~!~.js, we don't need to add it here.
 
-	if(!publicUser) {
-		editAppSpecific("Plan Check Expiration",dateAdd(null,365));
-	} */
+	// if(!publicUser) {
+	// 	editAppSpecific("Plan Check Expiration",dateAdd(null,365));
+	// }
 
 	if(getAppSpecific("Plumbing") == "CHECKED") { 
 	updateFee("0710","B_RES","FINAL",1,"N");
@@ -241,7 +245,7 @@ if(publicUser && !appMatch("Building/Residential/Limited/*")) {
 //if((getAppSpecific("ADU Required") == "Yes" || getAppSpecific("JADU Required") == "Yes"))
 //	sendResult = aa.sendMail(defaultFrom,"eaftahi@placer.ca.gov", "", "CTRCA;Building!Residential!Full Review!NA: ADU/JADU in prod", debug);
 
-
+ */
 
 /*================================================
 **

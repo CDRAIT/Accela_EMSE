@@ -25,7 +25,7 @@
 |         : TDunn 12/26/2025 corrected parameters for call to getTaskAssignUserHistTD
 |         : TDunn 03/05/2026 added Approval notification to applicant, owner
 |         : TDunn 07/28/2026 added tracking in possession dates
-|
+|         : Abe   01/01/2027 updated "0913" fee to "B-0034PC" - Fee Study
 \-------------------------------------------------------------------------------------------------------------------------*/
 if(matches(currentUserID,"TDUNN")) {showDebug = 1;}
 
@@ -271,7 +271,7 @@ if(wfProcess == "BLD_DEFERRED_20240710")
 			if(AInfo["Total Hours Charged"] > 0)
 			{
 				feeQty = AInfo["Total Hours Charged"];
-				if(matches(AInfo["Assess Fee"],"Y","YES","Yes")) {addFee("0913","B_RES","FINAL",feeQty,"N",pCapId);}
+				if(matches(AInfo["Assess Fee"],"Y","YES","Yes")) {addFee("B-0034PC","BLD_MISC","FINAL",feeQty,"N",pCapId);}
 			}
 			showMessage = true;
 			comment("Generating payment due notification");

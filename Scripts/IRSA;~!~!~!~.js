@@ -26,7 +26,7 @@
 |         : Abe   01/13/2026 Added TRPARelease to the Buildings with isTRPA= True (IT Req# 2981)
 |         : Abe   03/10/2026 Added AInfo['ParcelAttribute.ELECTRIC UTILITY'] check to the 515 ESS inspection result controls (IT Req# 3221)
 |         : Abe   04/08/2026 replaced aa.finance.reCalculateFees() with recalcFees(capItem) - Req# 2787 - error on adding re-inspection fee (0910)
-| 
+|         : Abe   01/01/2027 swapped "0910" to "B-0034IN" - Fee Study
 /-----------------------------------------------------------------------------------------------------------------*/
 if (matches(currentUserID,"JMCKENZI","TDUNN","EAFTAHI")) 
 {
@@ -197,7 +197,7 @@ if(matches(vEventName,"InspectionResultSubmitAfter","V360InspectionResultSubmitA
 		}
 
 		if (matches(inspResult,"Not Ready - Fee Charged","Phased pass fee charged","Phased fail fee charged")) {
-			addFee("0910","B_RES","FINAL",1,"Y");
+			updateFee("B-0034IN","BLD_MISC","FINAL",1,"Y");
 			//aa.finance.reCalculateFees();
 			recalcFees(capId);
 		}
@@ -276,7 +276,7 @@ if(matches(vEventName,"InspectionResultSubmitAfter","V360InspectionResultSubmitA
 
 			if (matches(inspResult,"Not Ready - Fee Charged")) 
 			{
-				addFee("0910","B_RES","FINAL",1,"Y");
+				updateFee("B-0034IN","BLD_MISC","FINAL",1,"Y");
 				//aa.finance.reCalculateFees();
 				recalcFees(capId);
 				
@@ -284,7 +284,7 @@ if(matches(vEventName,"InspectionResultSubmitAfter","V360InspectionResultSubmitA
 
 			if (matches(inspResult,"Phased pass fee charged")) 
 			{
-				addFee("0910","B_RES","FINAL",1,"Y");
+				updateFee("B-0034IN","BLD_MISC","FINAL",1,"Y");
 				//aa.finance.reCalculateFees();
 				recalcFees(capId);
 
@@ -292,7 +292,7 @@ if(matches(vEventName,"InspectionResultSubmitAfter","V360InspectionResultSubmitA
 
 			if (matches(inspResult,"Phased fail fee charged")) 
 			{
-				addFee("0910","B_RES","FINAL",1,"Y");
+				updateFee("B-0034IN","BLD_MISC","FINAL",1,"Y");
 				//aa.finance.reCalculateFees();
 				recalcFees(capId);
 

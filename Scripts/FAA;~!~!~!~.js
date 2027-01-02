@@ -20,12 +20,30 @@
 |         : TDunn 04/16/2026 added excluding PW Imp Plan record 
 |         : TDunn 05/19/2026 added Improvement Plan Type as part of exclusion rule Imp Plan records
 |         : TDunn 06/02/2026 increased back dating for feeGetTotByDateRange from -730 to -1460
-|
+|         : Abe   09/02/2026 Removed the ESD from TECH Fee Calcs for TEST in NP1
+|         : Abe   12/23/2026 Commented all logice ralated to TECH fee - old version 
+|         : Abe   01/01/2027 Synced branch to NP1 Fee Study and uploaded to Accela
+
 /---------------------------------------------------------------------------------------------------------------------*/
 
-if(currentUserID == "TDUNN" || currentUserID == "EAFTAHI") {
+if(currentUserID == "MHELVIC" || currentUserID == "EAFTAHI") {
 	showDebug = 1;
 }
+
+var add5MCondition = true;
+var condArray = getCAPConditions("Building - Notification", "Applied", "Project Valuation Exceeds $5M", "Notice"); 
+if(condArray.length > 0) {
+	add5MCondition = false;
+}
+
+
+if (calcValue >= 5000000 && add5MCondition) {
+	logDebug("Valuation is : " + calcValue + ", Adding 5M condition");
+	addStdCondition("Building - Notification", "Project Valuation Exceeds $5M", "", "");
+}
+
+/* 
+
 // Start of variable declaration
 //===================================
 var thisAmt = 0;
@@ -42,7 +60,10 @@ var maxFeeAdj = (maxFee * 1) - .1;
 logDebug("Current Tech fee maximum amount is " + maxFee);
 
 // Test for exempt record types
-if(!matches(appTypeArray[1],"Improvement Plan") || (appTypeArray[1] == "Improvement Plan" && matches(AInfo["Improvement Plan Type"],"Utility","BFAT")))
+// Abe 02/09/2026: Added ESD to Exempt list for TECH fee
+
+//if(!matches(appTypeArray[1],"Improvement Plan") || (appTypeArray[1] == "Improvement Plan" && matches(AInfo["Improvement Plan Type"],"Utility","BFAT")))
+if(!matches(appTypeArray[0],"ESD"))
 {
 	// Test for TECH exempt fees 
 	//=============================
@@ -161,6 +182,9 @@ if(!matches(appTypeArray[1],"Improvement Plan") || (appTypeArray[1] == "Improvem
 	}
 }else{
 	logDebug("Tech fee does not apply to " + appTypeArray[1]);
+	logDebug("Tech fee does not apply to " + appTypeArray[0]);
 	showMessage = true;
-	comment("Tech fee does not apply to " + appTypeArray[1])
+	comment("Tech fee does not apply to " + appTypeArray[1]);
+	comment("Tech fee does not apply to " + appTypeArray[0]);
 }
+ */

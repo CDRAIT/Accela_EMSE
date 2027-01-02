@@ -9,11 +9,15 @@
 | Requires: EMSE 3.0 and Standard Choice: "EMSE_EXECUTE_OPTIONS": "SCRIPT" to be Active.
 |
 | Notes   : TDunn 12/18/2025 Adapted from CTRCA;Building!Residential!Full Review!~ 
-|           TDunn 12/19/2025 updated lookup table 
+|         : TDunn 12/19/2025 updated lookup table 
+|         : Abe     01/01/2027 Commented whole branch due to Fee Study
 |         
 |
 /==========================================================================================================*/
 
+
+/**************************** Abe 01/01/2027 >> Commented Pre Fee Study scripts ****************************/
+/* 
 
 logDebug("Running CTRCA:Building Residential");
 var varAutoInvoiceFees = "N";
@@ -155,7 +159,7 @@ try
 	aa.sendMail("noreply@placer.ca.gov","tdunn@truepointsolutions.com", "", "Test: CTRCA:Building/Residential/Master try error2 ", e.message);	
 }
 sendResult = aa.sendMail("noreply@placer.ca.gov","tdunn@truepointsolutions.com", "", "Test: CTRCA:Building/Residential/Master: debug ", debug);
-
+ */
 
 /*================================================
 **

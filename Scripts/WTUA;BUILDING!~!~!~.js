@@ -111,7 +111,7 @@
 |         : TDunn 07/01-14/2026 added updating inpossession dates and updated assignment rules
 |         : TDunn 08/05/2026 fixed issue with precheck flag logic.
 |         : TDunn 08/11-13/2026 updated in possession date logic multiple places
-|
+|         : Abe   01/01/2027 updated "Park" fee to "0753" - Fee Study
 /---------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 if(matches(currentUserID,"TDUNN","EAFTAHI","MHELVIC"))
@@ -1118,7 +1118,7 @@ if(wfProcess == "BLD_20230501_MAIN")
 		}
 		if(matches(wfStatus,"Approved","Approved Pending Resubmittal"))
 		{
-			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}
+			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("0753","BLD_IMPACT_FEES","FINAL",1,"N");}
 			if(matches(AInfo["Employee Accommodation Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG EAF","AFFORDABLE HOUSING","FINAL",1,"N");}
 			if(matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
 			if(matches(AInfo["Affordable Housing Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG AHF","AFFORDABLE HOUSING","FINAL",1,"N");}

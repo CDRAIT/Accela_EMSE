@@ -11,8 +11,16 @@
 | Notes   : TDunn 10/28/2021 created script.   Manages adding special fees based on land use and scope
 |         : Abe   11/07/2025 added IT REQUEST 2694 - Pool Letter ASI
 |         : TDunn 11/17/2025 added filter for SVC_AGENT
+|         : Abe   12/18/2026 Commented out the script for fee study - transferred to ASIUA;Building!Commercial!~!~
+
 |
 /==============================================================================================*/
+
+
+
+/**************************** Abe 01/01/2027 >> Commented Pre Fee Study scripts ****************************/
+
+/* 
 if(currentUserID == "TDUNN") {
 	showDebug = 1;
 }
@@ -97,4 +105,5 @@ if(currentUserID != "SVC_AGENT")
 	}
 	//End of IT REQUEST 2694
 
-}
+} 
+*/

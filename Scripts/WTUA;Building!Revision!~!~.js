@@ -54,7 +54,7 @@
 |         : TDunn 03/05/2026 added Approval Notification to applicant, Owner
 |         : TDunn 07/13-15/2026 added In possession date rules and new assignments
 |         : TDunn 08/11-13/2026 updated sequencing of in possession related updates
-| 
+|         : Abe   01/01/2027 Swapped "PARK" to "0753" and "0913" to "B-0034PC"
 /---------------------------------------------------------------------------------------------------------------------------------*/
 
 if(matches(currentUserID,"TDUNN","EAFTAHI","MHELVIC"))
@@ -1059,7 +1059,7 @@ if(matches(appTypeArray[1],"Revision") && wfProcess == "BLD_20231116_REV")
 			saveCapId = capId;
 			capId = pCapId;
 			
-			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("PARK","P_PLN","FINAL",1,"N");}
+			if(matches(AInfo["Park Fee Assessed"],"Y","Yes","YES")) { updateFee("0753","BLD_IMPACT_FEES","FINAL",1,"N");}
 			if(matches(AInfo["Employee Accommodation Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG EAF","AFFORDABLE HOUSING","FINAL",1,"N");}
 			if(matches(AInfo["Open Space Fee"],"Y","Yes","YES")) { updateFee("OSFH-COM","PCCP","FINAL",1,"N");}
 			if(matches(AInfo["Affordable Housing Fee Applies"],"Y","Yes","YES")) { updateFee("TF-HSG AHF","AFFORDABLE HOUSING","FINAL",1,"N");}
@@ -1698,7 +1698,7 @@ if(matches(appTypeArray[1],"Revision") && wfProcess == "BLD_20231116_REV")
 			if(matches(TsiInfo[wfProcess + "." + wfTask + "." + "Assess Fee"],"Y","YES","Yes") && TsiInfo[wfProcess + "." + wfTask + "." + "Total Hours Charged"] > 0)
 			{
 				feeQty = TsiInfo[wfProcess + "." + wfTask + "." + "Total Hours Charged"];
-				addFee("0913","B_RES","FINAL",feeQty,"N",pCapId);
+				addFee("B-0034PC","BLD_MISC","FINAL",feeQty,"N",pCapId);
 			}
 			useTaskSpecificGroupName = false;
 		}
